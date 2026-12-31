@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-31T15:54:00Z",
+  "updated": "2026-12-31T18:10:00Z",
   "site": {
     "name": "HASSAN STUDIO",
     "logo": "assets/img/brand/logo-horizontal.svg",
-    "whatsapp": "",
-    "formEnabled": false,
-    "formKey": "",
+    "whatsapp": "201149150269",
+    "formEnabled": true,
+    "formKey": "e0540270-415a-48d0-8da7-1d0274673f91",
     "waMessage": "مرحبًا HASSAN STUDIO، أريد بدء مشروع.",
     "banner": "assets/img/brand/hassan-studio-banner.jpg"
   },
