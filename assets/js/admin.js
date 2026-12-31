@@ -151,6 +151,23 @@
     });
   }
 
+  function uploadBanner(file) {
+    status("جارٍ رفع صورة البانر…", "info");
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result).split(",")[1]); };
+      fr.onerror = function () { reject(new Error("الملف مش مقروء")); };
+      fr.readAsDataURL(file);
+    }).then(function (b64) {
+      var ext = /\.png$/i.test(file.name) ? "png" : "jpg";
+      var path = "assets/img/brand/hassan-studio-banner." + ext;
+      return api("/repos/" + OWNER + "/" + REPO + "/contents/" + path, {
+        method: "PUT",
+        body: JSON.stringify({ message: "تحديث صورة البانر", content: b64, branch: BRANCH })
+      }).then(function () { return path + "?v=" + Date.now().toString(36); });
+    });
+  }
+
   /* ---------- projects ---------- */
   function catName(id) {
     var c = content.categories.filter(function (x) { return x.id === id; })[0];
@@ -321,6 +338,9 @@
     $("#sWaMsg").value = s.waMessage || "";
     $("#sForm").checked = s.formEnabled === true;
     $("#sFormKey").value = s.formKey || "";
+    var bp = $("#sBannerPrev");
+    if (s.banner) { bp.src = s.banner; bp.classList.remove("hidden"); }
+    $("#sBanner")._existing = s.banner || "";
     var prev = $("#sLogoPrev");
     if (s.logo) { prev.src = s.logo; prev.classList.remove("hidden"); }
     else { prev.removeAttribute("src"); prev.classList.add("hidden"); }
@@ -370,7 +390,10 @@
     $("#saveSite").addEventListener("click", function () {
       var logoInput = $("#sLogo");
       var file = logoInput.files && logoInput.files[0];
-      var apply = function (logoPath) {
+      var bannerInput = $("#sBanner");
+      var bannerFile = bannerInput.files && bannerInput.files[0];
+      var apply = function (logoPath, bannerPath) {
+        content.site.banner = bannerPath || (bannerInput._existing || "");
         content.site.whatsapp = $("#sWhats").value.replace(/\D/g, "");
         content.site.waMessage = $("#sWaMsg").value.trim();
         content.site.formEnabled = $("#sForm").checked;
@@ -381,11 +404,17 @@
           .then(function () { status("تم الحفظ. التحديث بيظهر على الموقع خلال دقيقة.", "ok"); })
           .catch(function (e) { status("مشكلة في الحفظ: " + e.message, "err"); });
       };
-      if (file) {
-        uploadBrandFile(file).then(apply).catch(function (e) { status("مشكلة في رفع اللوجو: " + e.message, "err"); });
-      } else {
-        apply(logoInput._existing || "");
-      }
+      var logoP = file ? uploadBrandFile(file) : Promise.resolve(logoInput._existing || "");
+      var bannerP = bannerFile ? uploadBanner(bannerFile) : Promise.resolve(bannerInput._existing || "");
+      Promise.all([logoP, bannerP]).then(function (r) { apply(r[0], r[1]); })
+        .catch(function (e) { status("مشكلة في الرفع: " + e.message, "err"); });
+    });
+    $("#sBanner").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var prev = $("#sBannerPrev");
+      prev.src = URL.createObjectURL(f);
+      prev.classList.remove("hidden");
     });
     $("#sLogo").addEventListener("change", function (e) {
       var f = e.target.files && e.target.files[0];

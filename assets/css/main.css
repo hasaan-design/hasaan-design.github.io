@@ -378,3 +378,13 @@ h1,h2,h3,h4,.display,.h2,.h3{font-family:var(--f-display);letter-spacing:0;text-
   .hero-actions{flex-direction:column;align-items:stretch}
   .hero-actions .btn{width:100%}
 }
+
+/* ---------- brand banner: whole image, never cropped, no overlay ---------- */
+.brand-banner{background:#0B0B0B;padding:clamp(20px,3.4vw,52px) 0}
+.brand-banner img{
+  display:block;margin-inline:auto;
+  width:100%;max-width:1280px;height:auto;
+  object-fit:contain;object-position:center;
+  border:0;box-shadow:none;filter:none
+}
+@media(max-width:700px){.brand-banner{padding:14px 0}.brand-banner img{width:100%;max-width:100%}}

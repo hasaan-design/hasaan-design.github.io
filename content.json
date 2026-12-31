@@ -6,7 +6,8 @@
     "whatsapp": "",
     "formEnabled": false,
     "formKey": "",
-    "waMessage": "مرحبًا HASSAN STUDIO، أريد بدء مشروع."
+    "waMessage": "مرحبًا HASSAN STUDIO، أريد بدء مشروع.",
+    "banner": "assets/img/brand/hassan-studio-banner.jpg"
   },
   "categories": [
     {

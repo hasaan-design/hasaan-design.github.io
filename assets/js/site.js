@@ -114,6 +114,13 @@
   }
 
   /* ---------- whatsapp ---------- */
+  function initBanner() {
+    var img = $("#brandBanner");
+    if (!img) return;
+    var src = String(content.site.banner || "").trim();
+    if (src) img.src = src;
+  }
+
   function initWhatsApp() {
     var btn = $("#waButton");
     if (!btn) return;
@@ -362,6 +369,7 @@
     initChrome();
     loadContent().then(function () {
       initBrand();
+      initBanner();
       initWhatsApp();
       renderServices();
       renderPortfolio();
