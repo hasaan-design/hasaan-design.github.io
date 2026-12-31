@@ -96,14 +96,21 @@
 
   /* ---------- brand ---------- */
   function initBrand() {
-    var logo = content.site.logo;
     var img = $("#brandLogo"), word = $("#brandWord");
-    if (logo && img && word) {
+    if (!img || !word) return;
+    var logo = String(content.site.logo || "").trim();
+    if (logo) {
       img.src = logo;
-      img.alt = content.site.name || "HASSAN STUDIO";
       img.classList.remove("hidden");
       word.classList.add("hidden");
+    } else {
+      img.classList.add("hidden");
+      word.classList.remove("hidden");
     }
+    img.addEventListener("error", function () {
+      img.classList.add("hidden");
+      word.classList.remove("hidden");
+    });
   }
 
   /* ---------- whatsapp ---------- */

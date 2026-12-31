@@ -2,27 +2,81 @@
   "updated": "2026-12-31T15:54:00Z",
   "site": {
     "name": "HASSAN STUDIO",
-    "logo": "",
+    "logo": "assets/img/brand/logo-horizontal.svg",
     "whatsapp": "",
     "formEnabled": false,
     "formKey": "",
     "waMessage": "Hello HASSAN STUDIO, I would like to start a project."
   },
   "categories": [
-    { "id": "logo", "title": "Logo Design" },
-    { "id": "identity", "title": "Brand Identity" },
-    { "id": "social", "title": "Social Media Design" },
-    { "id": "advertising", "title": "Advertising Design" },
-    { "id": "packaging", "title": "Packaging Design" },
-    { "id": "business", "title": "Business Design" }
+    {
+      "id": "logo",
+      "title": "Logo Design"
+    },
+    {
+      "id": "identity",
+      "title": "Brand Identity"
+    },
+    {
+      "id": "social",
+      "title": "Social Media Design"
+    },
+    {
+      "id": "advertising",
+      "title": "Advertising Design"
+    },
+    {
+      "id": "packaging",
+      "title": "Packaging Design"
+    },
+    {
+      "id": "business",
+      "title": "Business Design"
+    }
   ],
   "projects": [],
   "services": [
-    { "id": "s-logo", "title": "Logo Design", "desc": "One idea, drawn cleanly. A mark tested from a business card to a building sign, in one colour and in full.", "price": "", "note": "" },
-    { "id": "s-identity", "title": "Brand Identity", "desc": "A complete system: mark, colour, typography, layout and the rules that keep them consistent everywhere.", "price": "", "note": "" },
-    { "id": "s-social", "title": "Social Media Design", "desc": "Post systems that stay recognisable in a feed — grids, templates and typography built for the small screen.", "price": "", "note": "" },
-    { "id": "s-advertising", "title": "Advertising Design", "desc": "Campaign visuals and banners sized for each platform, with one clear message and a reason to act.", "price": "", "note": "" },
-    { "id": "s-packaging", "title": "Packaging Design", "desc": "Structure, label and print-ready artwork that carries the product on the shelf and survives production.", "price": "", "note": "" },
-    { "id": "s-business", "title": "Business Design", "desc": "Cards, stationery and the printed details that make a first meeting feel considered.", "price": "", "note": "" }
+    {
+      "id": "s-logo",
+      "title": "Logo Design",
+      "desc": "One idea, drawn cleanly. A mark tested from a business card to a building sign, in one colour and in full.",
+      "price": "",
+      "note": ""
+    },
+    {
+      "id": "s-identity",
+      "title": "Brand Identity",
+      "desc": "A complete system: mark, colour, typography, layout and the rules that keep them consistent everywhere.",
+      "price": "",
+      "note": ""
+    },
+    {
+      "id": "s-social",
+      "title": "Social Media Design",
+      "desc": "Post systems that stay recognisable in a feed — grids, templates and typography built for the small screen.",
+      "price": "",
+      "note": ""
+    },
+    {
+      "id": "s-advertising",
+      "title": "Advertising Design",
+      "desc": "Campaign visuals and banners sized for each platform, with one clear message and a reason to act.",
+      "price": "",
+      "note": ""
+    },
+    {
+      "id": "s-packaging",
+      "title": "Packaging Design",
+      "desc": "Structure, label and print-ready artwork that carries the product on the shelf and survives production.",
+      "price": "",
+      "note": ""
+    },
+    {
+      "id": "s-business",
+      "title": "Business Design",
+      "desc": "Cards, stationery and the printed details that make a first meeting feel considered.",
+      "price": "",
+      "note": ""
+    }
   ]
 }
