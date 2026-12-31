@@ -51,7 +51,10 @@
         } else if (doc.classList.contains("nav-lock")) {
           doc.classList.remove("nav-lock");
           document.body.style.top = "";
-          window.scrollTo(0, lockedY);
+          var backTo = lockedY;
+          window.scrollTo(0, backTo);
+          /* the document has height again only after the fixed body is released */
+          requestAnimationFrame(function () { window.scrollTo(0, backTo); });
         }
       };
       burger.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
