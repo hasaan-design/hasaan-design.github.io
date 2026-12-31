@@ -205,6 +205,24 @@
        }
      Nothing here invents a project: with projects: [] the section shows its
      empty state and no filter row at all. */
+  /* Where the important part of a cover sits. A record can say "top", "bottom",
+     "top left" … or give a CSS pair like "50% 30%". Nothing said means centre,
+     which is what the site did before the field existed. */
+  function focalPos(v) {
+    var s = String(v == null ? "" : v).trim().toLowerCase();
+    if (!s) return "";
+    if (/^-?\d+(\.\d+)?%?\s+\d/.test(s)) return s;
+    var x = "50%", y = "50%", ok = false;
+    s.split(/\s+/).forEach(function (w) {
+      if (w === "top") { y = "0%"; ok = true; }
+      else if (w === "bottom") { y = "100%"; ok = true; }
+      else if (w === "center" || w === "middle") { ok = true; }
+      else if (w === "left") { x = "0%"; ok = true; }
+      else if (w === "right") { x = "100%"; ok = true; }
+    });
+    return ok ? x + " " + y : "";
+  }
+
   function catTitle(id) {
     var c = content.categories.filter(function (x) { return x.id === id; })[0];
     return c ? c.title : "";
@@ -212,7 +230,9 @@
 
   function emptyState(title, body, hint) {
     var box = el("div", "empty");
-    box.appendChild(el("div", "mark", "＋"));
+    var mark = el("div", "mark", "＋");
+    mark.setAttribute("aria-hidden", "true");   /* a quiet mark, not a control */
+    box.appendChild(mark);
     box.appendChild(el("h3", null, title));
     box.appendChild(el("p", null, body));
     if (hint) box.appendChild(el("p", "hint", hint));
@@ -239,6 +259,8 @@
       img.alt = p.title || "";
       img.loading = "lazy";
       img.decoding = "async";
+      var fp = focalPos(p.focal);
+      if (fp) img.style.objectPosition = fp;
       thumb.appendChild(img);
     } else {
       // a project added without an image gets a deliberate typographic tile
@@ -299,7 +321,7 @@
       if (!projects.length) {
         host.appendChild(emptyState(
           "المعرض قيد التجهيز.",
-          "تُنشر هنا مشاريع مختارة بصورها وتفاصيلها، مصنّفة حسب التخصص.",
+          "تُعرض هنا مشاريع مختارة بصورها وتفاصيلها، مصنّفة حسب التخصص.",
           "للاستفسار عن أعمال حديثة، تواصل معنا عبر واتساب"
         ));
       } else {
@@ -372,6 +394,33 @@
     var fnote = $("#formNote"); if (fnote) fnote.classList.add("hidden");
     var fb = $("#waFallback");
 
+    /* A person cannot fill four fields and press send within three seconds of the
+       page opening; a script can. And no real visitor sends three enquiries in ten
+       minutes, so the log below is what stops a loop hammering the number. */
+    var openedAt = Date.now();
+    var MIN_FILL_MS = 3000;
+    var RL_KEY = "hs_req_log", RL_GAP_MS = 45000, RL_WINDOW_MS = 600000, RL_MAX = 3;
+
+    function reqLog() {
+      try {
+        var a = JSON.parse(window.localStorage.getItem(RL_KEY) || "[]");
+        return Array.isArray(a) ? a.filter(function (t) { return typeof t === "number" && Date.now() - t < RL_WINDOW_MS; }) : [];
+      } catch (e) { return []; }
+    }
+    function noteRequest() {
+      try {
+        var a = reqLog(); a.push(Date.now());
+        window.localStorage.setItem(RL_KEY, JSON.stringify(a));
+      } catch (e) { /* private mode: the time check still applies */ }
+    }
+    function tooSoon() {
+      var a = reqLog();
+      if (!a.length) return "";
+      if (Date.now() - Math.max.apply(null, a) < RL_GAP_MS) return "انتظر قليلًا قبل إرسال طلب آخر.";
+      if (a.length >= RL_MAX) return "أرسلت أكثر من طلب خلال وقت قصير. حاول بعد عشر دقائق.";
+      return "";
+    }
+
     function mark(input, bad) {
       var f = input.closest(".field");
       if (f) f.classList.toggle("invalid", !!bad);
@@ -391,7 +440,7 @@
       fb.classList.remove("hidden");
     }
 
-    function postBackup(v) {
+    function postBackup(v, isBot) {
       if (!key) return;
       var payload = {
         access_key: key,
@@ -402,6 +451,7 @@
         service: v.service,
         details: v.details
       };
+      if (isBot) payload.botcheck = "true";
       try {
         fetch("https://api.web3forms.com/submit", {
           method: "POST",
@@ -414,13 +464,25 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var name = $("#fName"), phone = $("#fPhone"), type = $("#fType"), details = $("#fDetails");
-      var ok = true;
-      ok = mark(name, name.value.trim().length < 2) && ok;
-      ok = mark(phone, digits(phone.value).length < 8) && ok;
-      ok = mark(type, !type.value) && ok;
-      ok = mark(details, details.value.trim().length < 10) && ok;
+      var v = {
+        name: name.value.replace(/\s+/g, " ").trim(),
+        phone: phone.value.trim(),
+        service: type.value,
+        details: details.value.trim()
+      };
+
+      /* Two traps a person cannot see or reach: a hidden checkbox and a hidden text
+         field. A script fills one of them, and the answer is silence - no handoff,
+         no status line - while the post carries botcheck so Web3Forms drops it too. */
+      var bot = $("#fBot"), trap = $("#fTrap");
+      if ((bot && bot.checked) || (trap && trap.value.trim())) { postBackup(v, true); return; }
 
       hideFallback();
+      var ok = true;
+      ok = mark(name, v.name.length < 2) && ok;
+      ok = mark(phone, digits(v.phone).length < 8) && ok;
+      ok = mark(type, !v.service) && ok;
+      ok = mark(details, v.details.length < 10) && ok;
       if (!ok) {
         done("err", "راجع الحقول المعلّمة بالأحمر قبل الإرسال.");
         var f = $(".field.invalid input,.field.invalid select,.field.invalid textarea");
@@ -428,15 +490,12 @@
         return;
       }
 
-      var bot = $("#fBot");
-      if (bot && bot.checked) return;   /* the trap was filled: nothing is sent */
-
-      var v = {
-        name: name.value.replace(/\s+/g, " ").trim(),
-        phone: phone.value.trim(),
-        service: type.value,
-        details: details.value.trim()
-      };
+      if (Date.now() - openedAt < MIN_FILL_MS) {
+        done("err", "انتظر لحظة ثم أعد المحاولة.");
+        return;
+      }
+      var soon = tooSoon();
+      if (soon) { done("err", soon); return; }
 
       var num = waNumber();
       var url = num ? waLink(num, requestText(v)) : "";
@@ -455,6 +514,7 @@
         showFallback(url);
       }
 
+      noteRequest();
       postBackup(v);
     });
   }

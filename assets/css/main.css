@@ -233,8 +233,9 @@ p{margin:0}
 .empty::before{top:18px;left:18px;border-right:0;border-bottom:0}
 .empty::after{bottom:18px;right:18px;border-left:0;border-top:0}
 .empty .mark{
-  width:54px;height:54px;margin:0 auto 26px;border:1px solid var(--line);display:grid;place-items:center;
-  color:var(--gold);font-family:var(--f-display);font-size:22px;letter-spacing:.1em
+  width:54px;height:54px;margin:0 auto 26px;display:grid;place-items:center;
+  color:var(--gold);font-family:var(--f-display);font-size:22px;letter-spacing:.1em;
+  border:0;background:none;pointer-events:none;user-select:none
 }
 .empty h3{font-size:clamp(1.5rem,3vw,2.2rem);text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
 .empty p{color:var(--muted);max-width:52ch;margin:0 auto;font-size:14px;line-height:1.95}

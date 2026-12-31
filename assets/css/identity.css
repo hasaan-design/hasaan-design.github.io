@@ -17,7 +17,7 @@
   --gold-rgb:176,141,87;
   --ink-on-gold:#141110;
   --muted:rgba(255,255,255,.62);
-  --muted-2:rgba(255,255,255,.52);   /* 3.8:1 on --bg was under AA for small text; now 5.0:1 */
+  --muted-2:rgba(255,255,255,.56);   /* small print: 6.5:1 on --bg (was .40 = 3.8:1), still under --muted .62 = 7.7:1 */
   --line:rgba(176,141,87,.30);
   --line-soft:rgba(255,255,255,.10);
   --danger:#D08A6A;
