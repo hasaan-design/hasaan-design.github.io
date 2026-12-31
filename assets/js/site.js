@@ -571,10 +571,31 @@
         var cn = $("#capNote"); if (cn) cn.classList.remove("hidden");
       }
       if (!capTok && captchaOn()) {
-        done("err", "أكمل التحقق (أنا لست روبوتًا) ثم أرسل الطلب.");
+        /* hCaptcha often issues a token a second or two after the widget appears.
+           Wait for it rather than turning a real visitor away on a fast submit. */
+        done("ok", "جارٍ التحقق…");
+        waitForToken(2500).then(function (t) {
+          if (!t) { done("err", "أكمل التحقق (أنا لست روبوتًا) ثم أرسل الطلب."); return; }
+          sendRequest(v, t);
+        });
         return;
       }
+      sendRequest(v, capTok);
+    });
 
+    function waitForToken(ms) {
+      return new Promise(function (resolve) {
+        var t0 = Date.now();
+        (function poll() {
+          var t = captchaToken();
+          if (t) { resolve(t); return; }
+          if (Date.now() - t0 >= ms) { resolve(""); return; }
+          window.setTimeout(poll, 150);
+        })();
+      });
+    }
+
+    function sendRequest(v, capTok) {
       var num = waNumber();
       var url = num ? waLink(num, trimLines(requestText(v))) : "";
       var opened = false;
@@ -608,7 +629,7 @@
           showFallback(url);
         }
       });
-    });
+    }
   }
 
   /* ---------- boot ---------- */
