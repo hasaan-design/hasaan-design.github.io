@@ -3,9 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className += " js";</script>
-<title>HASSAN STUDIO — تصميم إبداعي يبني علامات تجارية قوية</title>
-<meta name="description" content="HASSAN STUDIO استوديو تصميم يعمل على تصميم الشعارات، الهوية البصرية، تصميم السوشيال ميديا، التصميم الإعلاني، تصميم التغليف، والتصميم التجاري. نحن نصنع. أنت تُلهم.">
+<script>
+(function (d) {
+  d.className += " js";
+  /* If site.js never boots (blocked, failed, or a dead network), drop the class so the
+     reveal styles can never leave content invisible. */
+  setTimeout(function () {
+    if (!window.__hsReady) d.className = d.className.replace(/\bjs\b/, "");
+  }, 3500);
+})(document.documentElement);
+</script>
+<title>HASSAN STUDIO — استوديو تصميم جرافيك وهوية بصرية في مصر</title>
+<meta name="description" content="HASSAN STUDIO استوديو تصميم جرافيك في مصر: شعارات، هوية بصرية، سوشيال ميديا، تصميم إعلاني، تغليف، ومطبوعات. نبني علامات تجارية قوية ومتماسكة.">
 <meta name="author" content="HASSAN STUDIO">
 <meta name="theme-color" content="#0B0B0B">
 <link rel="canonical" href="https://hasaan-design.github.io/">
@@ -18,26 +27,53 @@
 <meta property="og:image" content="https://hasaan-design.github.io/assets/img/brand/hassan-studio-banner.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="853">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="HASSAN STUDIO — Graphic Design &amp; Creative Studio">
+<meta property="og:image:secure_url" content="https://hasaan-design.github.io/assets/img/brand/hassan-studio-banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HASSAN STUDIO — نحن نصنع. أنت تُلهم.">
+<meta name="twitter:description" content="استوديو تصميم جرافيك في مصر: شعارات، هوية بصرية، سوشيال ميديا، إعلان، تغليف، ومطبوعات.">
+<meta name="twitter:image:alt" content="HASSAN STUDIO — Graphic Design &amp; Creative Studio">
 <meta name="twitter:image" content="https://hasaan-design.github.io/assets/img/brand/hassan-studio-banner.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/brand/symbol-32-flat.png">
 <link rel="apple-touch-icon" href="assets/img/brand/symbol-512.png">
+<link rel="preload" as="image" href="assets/img/hero-1600.webp" imagesrcset="assets/img/hero-900.webp 900w, assets/img/hero-1600.webp 1600w" imagesizes="100vw" type="image/webp" fetchpriority="high">
 <link rel="preload" href="assets/fonts/Amiri-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/identity.css">
 <link rel="stylesheet" href="assets/css/main.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@graph":[
     {
-      "@type":"Organization",
+      "@type":"ProfessionalService",
       "@id":"https://hasaan-design.github.io/#studio",
       "name":"HASSAN STUDIO",
+      "alternateName":"حسن ستوديو",
       "url":"https://hasaan-design.github.io/",
+      "image":"https://hasaan-design.github.io/assets/img/brand/hassan-studio-banner.jpg",
+      "logo":"https://hasaan-design.github.io/assets/img/brand/logo-horizontal.svg",
       "slogan":"نحن نصنع. أنت تُلهم.",
-      "description":"استوديو تصميم يعمل على تصميم الشعارات، الهوية البصرية، تصميم السوشيال ميديا، التصميم الإعلاني، تصميم التغليف، والتصميم التجاري.",
-      "knowsAbout":["تصميم الشعارات","الهوية البصرية","تصميم السوشيال ميديا","التصميم الإعلاني","تصميم التغليف","التصميم التجاري"]
+      "description":"استوديو تصميم جرافيك في مصر يعمل على تصميم الشعارات، الهوية البصرية، تصميم السوشيال ميديا، التصميم الإعلاني، تصميم التغليف، والتصميم التجاري.",
+      "areaServed":{"@type":"Country","name":"مصر","identifier":"EG"},
+      "knowsLanguage":["ar","en"],
+      "knowsAbout":["تصميم الشعارات","الهوية البصرية","تصميم السوشيال ميديا","التصميم الإعلاني","تصميم التغليف","التصميم التجاري"],
+      "hasOfferCatalog":{
+        "@type":"OfferCatalog",
+        "name":"خدمات التصميم",
+        "itemListElement":[
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"تصميم الشعارات","serviceType":"Logo Design","provider":{"@id":"https://hasaan-design.github.io/#studio"}}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"الهوية البصرية","serviceType":"Brand Identity","provider":{"@id":"https://hasaan-design.github.io/#studio"}}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"تصميم السوشيال ميديا","serviceType":"Social Media Design","provider":{"@id":"https://hasaan-design.github.io/#studio"}}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"التصميم الإعلاني","serviceType":"Advertising Design","provider":{"@id":"https://hasaan-design.github.io/#studio"}}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"تصميم التغليف","serviceType":"Packaging Design","provider":{"@id":"https://hasaan-design.github.io/#studio"}}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"التصميم التجاري","serviceType":"Business Design","provider":{"@id":"https://hasaan-design.github.io/#studio"}}}
+        ]
+      }
     },
     {
       "@type":"WebSite",
@@ -77,7 +113,10 @@
 
   <section class="hero" id="home">
     <div class="hero-bg">
-      <img src="assets/img/hero-1600.jpg" srcset="assets/img/hero-900.jpg 900w, assets/img/hero-1600.jpg 1600w" sizes="100vw" alt="" width="1600" height="1999" fetchpriority="high">
+      <picture>
+        <source type="image/webp" srcset="assets/img/hero-900.webp 900w, assets/img/hero-1600.webp 1600w" sizes="100vw">
+        <img src="assets/img/hero-1600.jpg" srcset="assets/img/hero-900.jpg 900w, assets/img/hero-1600.jpg 1600w" sizes="100vw" alt="" width="1600" height="1999" fetchpriority="high" decoding="async">
+      </picture>
     </div>
     <div class="wrap hero-inner">
       <p class="eyebrow">استوديو تصميم إبداعي</p>
@@ -108,7 +147,10 @@
   <section class="section" id="about">
     <div class="wrap split">
       <div class="about-media reveal">
-        <img src="assets/img/about-1200.jpg" srcset="assets/img/about-600.jpg 600w, assets/img/about-1200.jpg 1200w" sizes="(max-width:900px) 100vw, 46vw" alt="" width="1200" height="1800" loading="lazy">
+        <picture>
+          <source type="image/webp" srcset="assets/img/about-600.webp 600w, assets/img/about-1200.webp 1200w" sizes="(max-width:900px) 100vw, 46vw">
+          <img src="assets/img/about-1200.jpg" srcset="assets/img/about-600.jpg 600w, assets/img/about-1200.jpg 1200w" sizes="(max-width:900px) 100vw, 46vw" alt="" width="1200" height="1800" loading="lazy" decoding="async">
+        </picture>
       </div>
       <div class="about-body reveal">
         <p class="eyebrow">من نحن</p>
@@ -207,7 +249,8 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <span class="brand-word">HASSAN <span style="color:var(--gold)">STUDIO</span></span>
+        <img class="foot-logo" id="brandLogoFoot" src="assets/img/brand/logo-horizontal.svg" alt="HASSAN STUDIO" width="242" height="48" loading="lazy" decoding="async">
+        <span class="brand-word hidden" id="brandWordFoot">HASSAN <span>STUDIO</span></span>
         <p>تصميم إبداعي يبني علامات تجارية قوية.</p>
       </div>
       <nav class="foot-nav" aria-label="روابط التذييل">
@@ -219,7 +262,7 @@
       </nav>
     </div>
     <div class="foot-bottom">
-      <span>© <span id="year">2026</span> HASSAN STUDIO. جميع الحقوق محفوظة.</span>
+      <span><span dir="ltr">© <span id="year">2026</span> HASSAN STUDIO.</span> جميع الحقوق محفوظة.</span>
       <span><a href="admin.html" style="color:inherit">لوحة الاستوديو</a></span>
     </div>
   </div>
@@ -239,7 +282,6 @@
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>

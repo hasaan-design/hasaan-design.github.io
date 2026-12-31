@@ -18,14 +18,6 @@
     return n;
   }
   function digits(s) { return String(s || "").replace(/\D/g, ""); }
-  function toast(msg) {
-    var t = $("#toast");
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(t._t);
-    t._t = setTimeout(function () { t.classList.remove("show"); }, 3000);
-  }
 
   /* ---------- chrome ---------- */
   function initChrome() {
@@ -43,7 +35,7 @@
       burger.addEventListener("click", function () {
         var open = nav.classList.toggle("open");
         burger.setAttribute("aria-expanded", open ? "true" : "false");
-        burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        burger.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
       });
       $$("a", nav).forEach(function (a) {
         a.addEventListener("click", function () {
@@ -53,14 +45,31 @@
       });
     }
 
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-        });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-      $$(".reveal").forEach(function (n) { io.observe(n); });
+    /* Reveal: anything inside the viewport gets shown, including a block an anchor
+       jump, a restored scroll position or a fast flick moved straight past. A block
+       can never stay invisible because an observer missed a frame. */
+    var reveals = $$(".reveal");
+    function sweep() {
+      var vh = window.innerHeight || 0;
+      reveals.forEach(function (n) {
+        if (n.classList.contains("in")) return;
+        var r = n.getBoundingClientRect();
+        if (r.top < vh * 0.94 && r.bottom > 0) n.classList.add("in");
+      });
+    }
+    var ticking = false;
+    function onSweep() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; sweep(); });
+    }
+    window.addEventListener("scroll", onSweep, { passive: true });
+    window.addEventListener("resize", onSweep);
+    window.addEventListener("hashchange", onSweep);
+    window.addEventListener("load", sweep);
+    sweep();
 
+    if ("IntersectionObserver" in window) {
       // scrollspy
       var links = $$('.nav a[href^="#"]');
       var sections = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
@@ -96,20 +105,22 @@
 
   /* ---------- brand ---------- */
   function initBrand() {
-    var img = $("#brandLogo"), word = $("#brandWord");
-    if (!img || !word) return;
     var logo = String(content.site.logo || "").trim();
-    if (logo) {
-      img.src = logo;
-      img.classList.remove("hidden");
-      word.classList.add("hidden");
-    } else {
-      img.classList.add("hidden");
-      word.classList.remove("hidden");
-    }
-    img.addEventListener("error", function () {
-      img.classList.add("hidden");
-      word.classList.remove("hidden");
+    [[$("#brandLogo"), $("#brandWord")], [$("#brandLogoFoot"), $("#brandWordFoot")]].forEach(function (pair) {
+      var img = pair[0], word = pair[1];
+      if (!img || !word) return;
+      if (logo) {
+        img.src = logo;
+        img.classList.remove("hidden");
+        word.classList.add("hidden");
+      } else {
+        img.classList.add("hidden");
+        word.classList.remove("hidden");
+      }
+      img.addEventListener("error", function () {
+        img.classList.add("hidden");
+        word.classList.remove("hidden");
+      });
     });
   }
 
@@ -183,11 +194,18 @@
   function card(p) {
     var c = el("article", "card-work");
     var thumb = el("div", "thumb");
-    var img = el("img");
-    img.src = p.cover || "";
-    img.alt = p.title || "";
-    img.loading = "lazy";
-    thumb.appendChild(img);
+    if (p.cover) {
+      var img = el("img");
+      img.src = p.cover;
+      img.alt = p.title || "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      thumb.appendChild(img);
+    } else {
+      // a project added without an image gets a deliberate typographic tile
+      thumb.className = "thumb thumb--empty";
+      thumb.appendChild(el("span", null, String(p.title || "").trim().charAt(0) || "•"));
+    }
     var body = el("div", "body");
     body.appendChild(el("span", "cat", catTitle(p.category) || "مشروع"));
     body.appendChild(el("h3", null, p.title || ""));
@@ -203,9 +221,12 @@
     return c;
   }
 
+  var lastFocus = null;
+
   function openProject(p) {
     var m = $("#projectModal");
     if (!m) return;
+    lastFocus = document.activeElement;
     var img = $("#mImg");
     if (p.cover) { img.src = p.cover; img.alt = p.title || ""; img.style.display = ""; }
     else { img.removeAttribute("src"); img.style.display = "none"; }
@@ -226,6 +247,8 @@
     if (!m) return;
     m.removeAttribute("open");
     document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+    lastFocus = null;
   }
 
   function renderPortfolio() {
@@ -262,14 +285,14 @@
       }
       if (!content.projects.length) {
         host.appendChild(emptyState(
-          "مساحة أعمالك تبدأ هنا.",
-          "هذه شبكة الاستوديو: كل تخصص له تصفية خاصة، وكل مشروع يُفتح بصورته وتفاصيله. تظهر المشاريع لحظة إضافتها — ولا يظهر شيء قبل ذلك.",
-          "أضف أول مشروع من لوحة الاستوديو"
+          "المعرض قيد التجهيز.",
+          "تُنشر هنا مشاريع مختارة بصورها وتفاصيلها، مصنّفة حسب التخصص.",
+          "للاستفسار عن أعمال حديثة، تواصل معنا عبر واتساب"
         ));
       } else {
         host.appendChild(emptyState(
-          "لا يوجد عمل في هذا التخصص بعد.",
-          "ستظهر أعمال هذا التصنيف هنا بمجرد إضافتها.",
+          "لا يوجد عمل منشور في هذا التخصص.",
+          "لم ننشر أعمالًا في هذا التخصص حتى الآن.",
           "اختر تصفية أخرى لترى بقية الأعمال"
         ));
       }
@@ -366,6 +389,7 @@
 
   /* ---------- boot ---------- */
   function boot() {
+    window.__hsReady = true;
     initChrome();
     loadContent().then(function () {
       initBrand();
@@ -377,6 +401,16 @@
       var m = $("#projectModal");
       if (m) {
         $$("[data-close]", m).forEach(function (b) { b.addEventListener("click", closeProject); });
+        m.addEventListener("keydown", function (e) {
+          if (e.key !== "Tab") return;
+          var f = $$("button,[href],input,select,textarea,[tabindex]", m).filter(function (n) {
+            return n.tabIndex > -1 && (n.offsetWidth || n.offsetHeight);
+          });
+          if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        });
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && m.hasAttribute("open")) closeProject();
         });

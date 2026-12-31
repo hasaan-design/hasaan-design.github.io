@@ -1,14 +1,15 @@
 /* ============================================================
    HASSAN STUDIO — brand tokens
    Approved palette: #0B0B0B · #B08D57 · #FFFFFF
-   Approved type: Cormorant Garamond (display) + Montserrat (text)
-   The logo itself is NOT approved yet: site.logo stays empty and the
-   header renders the wordmark as text until a file is supplied.
+   Type: Amiri (display) + Tajawal (UI), self-hosted.
+   Every colour in the build resolves to a token here; no component
+   declares a raw hex of its own.
    ============================================================ */
 :root{
   --bg:#0B0B0B;
-  --bg-2:#0E0E0D;
-  --panel:#121110;
+  --bg-2:#101010;      /* band: marquee strip, media wells */
+  --panel:#131211;     /* raised surface: cards, contact panel */
+  --inset:#080808;     /* sunken surface: inputs inside a panel */
   --white:#FFFFFF;
   --gold:#B08D57;
   --gold-light:#C9A870;
@@ -19,6 +20,9 @@
   --muted-2:rgba(255,255,255,.40);
   --line:rgba(176,141,87,.30);
   --line-soft:rgba(255,255,255,.10);
+  --danger:#D08A6A;
+  --danger-line:#A5563A;
+  --header-h:88px;
   --f-display:"Amiri","Times New Roman",serif;
   --f-text:"Tajawal","Segoe UI",system-ui,sans-serif;
 }
