@@ -147,7 +147,7 @@
     } else {
       var ph = el("div", "empty-tile");
       ph.style.border = "0";
-      ph.appendChild(el("span", "mark", "ح"));
+      ph.appendChild(el("span", "mark", "＋"));
       thumb.appendChild(ph);
     }
     var body = el("div", "body");
@@ -170,7 +170,7 @@
 
   function emptyTile(title, note) {
     var d = el("div", "empty-tile");
-    d.appendChild(el("span", "mark", "ح"));
+    d.appendChild(el("span", "mark", "＋"));
     d.appendChild(el("b", null, title || "مساحة مخصصة للأعمال"));
     d.appendChild(el("span", null, note || "أول مشروع في القسم ده هيظهر هنا بمجرد إضافته."));
     return d;
