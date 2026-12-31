@@ -553,6 +553,13 @@
       if (soon) { done("err", soon); return; }
 
       var capTok = captchaToken();
+      /* No widget, no token field, no API: the check never loaded at all
+         (ad-blocker, privacy setting, offline). Say so, and let the WhatsApp
+         handoff carry the request instead of a silent rejected email. */
+      if (!capTok && !document.querySelector('.h-captcha iframe') && !form.querySelector('[name="h-captcha-response"]') && !window.hcaptcha) {
+        capBlocked = true;
+        var cn = $("#capNote"); if (cn) cn.classList.remove("hidden");
+      }
       if (!capTok && captchaOn()) {
         done("err", "أكمل التحقق (أنا لست روبوتًا) ثم أرسل الطلب.");
         return;
