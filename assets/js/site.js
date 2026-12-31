@@ -148,7 +148,7 @@
         side.appendChild(el("span", "price", String(s.price).trim()));
         if (s.note) side.appendChild(el("span", "price-note", s.note));
       } else {
-        side.appendChild(el("span", "price-note", "Pricing on request"));
+        side.appendChild(el("span", "price-note", "السعر حسب الطلب"));
       }
       var arrow = el("span", "arrow");
       arrow.innerHTML = "&#8599;";
@@ -182,7 +182,7 @@
     img.loading = "lazy";
     thumb.appendChild(img);
     var body = el("div", "body");
-    body.appendChild(el("span", "cat", catTitle(p.category) || "Project"));
+    body.appendChild(el("span", "cat", catTitle(p.category) || "مشروع"));
     body.appendChild(el("h3", null, p.title || ""));
     if (p.summary) body.appendChild(el("p", null, p.summary));
     c.appendChild(thumb);
@@ -240,7 +240,7 @@
         });
         filters.appendChild(b);
       };
-      add("all", "All Work");
+      add("all", "كل الأعمال");
       content.categories.forEach(function (c) { add(c.id, c.title); });
     }
 
@@ -255,15 +255,15 @@
       }
       if (!content.projects.length) {
         host.appendChild(emptyState(
-          "Your work belongs here.",
-          "This is the studio grid: every discipline has its own filter, and each project opens with its full image and details. Projects appear the moment they are added — nothing is shown before that.",
-          "Add the first project from the Studio Panel"
+          "مساحة أعمالك تبدأ هنا.",
+          "هذه شبكة الاستوديو: كل تخصص له تصفية خاصة، وكل مشروع يُفتح بصورته وتفاصيله. تظهر المشاريع لحظة إضافتها — ولا يظهر شيء قبل ذلك.",
+          "أضف أول مشروع من لوحة الاستوديو"
         ));
       } else {
         host.appendChild(emptyState(
-          "Nothing in this discipline yet.",
-          "Projects in this category will appear here as they are added.",
-          "Choose another filter to see the rest of the work"
+          "لا يوجد عمل في هذا التخصص بعد.",
+          "ستظهر أعمال هذا التصنيف هنا بمجرد إضافتها.",
+          "اختر تصفية أخرى لترى بقية الأعمال"
         ));
       }
     }
@@ -322,8 +322,8 @@
 
       var payload = {
         access_key: key,
-        subject: "New project brief — " + (name.value.trim() || "HASSAN STUDIO"),
-        from_name: "HASSAN STUDIO website",
+        subject: "طلب مشروع جديد — " + (name.value.trim() || "HASSAN STUDIO"),
+        from_name: "موقع HASSAN STUDIO",
         name: name.value.trim(),
         whatsapp: phone.value.trim(),
         service: type.value,
@@ -333,7 +333,7 @@
       if (bot) payload.botcheck = bot.checked ? "1" : "";
 
       if (submit) { submit.setAttribute("disabled", "disabled"); submit.setAttribute("aria-disabled", "true"); }
-      done("info", "Sending…");
+      done("info", "جارٍ الإرسال…");
 
       fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -343,13 +343,13 @@
         .then(function (res) {
           if (res.ok && res.body && res.body.success) {
             form.reset();
-            done("ok", "Brief sent. We will reply on WhatsApp.");
+            done("ok", "تم إرسال الطلب. سنرد عليك على واتساب.");
           } else {
-            done("err", "That did not go through. Please try again in a moment.");
+            done("err", "لم يصل الطلب. حاول مرة أخرى بعد قليل.");
           }
         })
         .catch(function () {
-          done("err", "That did not go through. Check your connection and try again.");
+          done("err", "لم يصل الطلب. تحقق من الاتصال وحاول مرة أخرى.");
         })
         .then(function () {
           if (submit) { submit.removeAttribute("disabled"); submit.removeAttribute("aria-disabled"); }

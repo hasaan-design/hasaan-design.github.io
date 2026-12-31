@@ -19,8 +19,8 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:300;margin:0;line-height:1.
 p{margin:0}
 ::selection{background:var(--gold);color:var(--ink-on-gold)}
 :focus-visible{outline:1px solid var(--gold);outline-offset:4px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#0B0B0B;padding:10px 16px;z-index:99}
-.skip:focus{left:12px;top:12px}
+.skip{position:absolute;top:-100px;inset-inline-start:12px;background:var(--gold);color:#0B0B0B;padding:10px 16px;z-index:99}
+.skip:focus{top:12px}
 
 /* ---------- primitives ---------- */
 .wrap{width:min(1280px,calc(100% - 56px));margin-inline:auto}
@@ -309,3 +309,55 @@ p{margin:0}
 .btn[aria-disabled="true"]::before,.btn[disabled]::before{display:none}
 .btn[aria-disabled="true"]:hover,.btn[disabled]:hover{color:rgba(255,255,255,.55);border-color:rgba(176,141,87,.38)}
 .btn-note{font-size:11px;line-height:1.7;color:var(--muted-2);margin-top:12px;letter-spacing:.02em}
+
+/* ============================================================
+   Arabic typography + RTL
+   Arabic does not take letter-spacing (it breaks the joins) and has
+   no uppercase, so tracking and caps are reset and the scale is rebuilt
+   around Amiri (display) and Tajawal (UI).
+   ============================================================ */
+body{font-family:var(--f-text);font-size:16px;line-height:1.95;font-weight:400}
+h1,h2,h3,h4,.display,.h2,.h3{font-family:var(--f-display);letter-spacing:0;text-transform:none;font-weight:400;line-height:1.34}
+.display{font-size:clamp(2.35rem,6.2vw,4.9rem);line-height:1.3}
+.h2{font-size:clamp(1.8rem,3.8vw,3rem)}
+.h3{font-size:clamp(1.2rem,2vw,1.6rem)}
+.lead{line-height:2.05;font-size:clamp(1rem,1.5vw,1.12rem)}
+.eyebrow{font-family:var(--f-text);font-size:12.5px;letter-spacing:0;font-weight:500;text-transform:none}
+.nav a,.chip,.btn,.foot-nav a,.foot-bottom,.brand-word,.hero-foot,.m-meta,.card-work .cat,.svc .price-note,.empty .hint{letter-spacing:0;text-transform:none}
+.btn{font-size:14px;font-weight:500}
+.btn--sm{font-size:13px}
+.nav a{font-size:14.5px}
+.chip{font-size:13px}
+.foot-nav a{font-size:13.5px}
+.foot-bottom{font-size:12.5px}
+.hero-foot{font-size:11.5px}
+.marquee-track span{font-family:var(--f-display);font-size:18px;letter-spacing:0}
+.svc .idx{font-family:var(--f-text);font-size:13px;letter-spacing:0}
+.svc h3{font-family:var(--f-display);font-size:clamp(1.35rem,2.5vw,1.95rem);letter-spacing:0}
+.svc p{font-size:14.5px;line-height:2.05}
+.svc .price{font-family:var(--f-text);font-size:14px}
+.svc .price-note{font-size:11.5px}
+.card-work .cat{font-size:11.5px}
+.card-work h3{font-family:var(--f-display);font-size:21px;letter-spacing:0}
+.card-work p{font-size:13.5px;line-height:1.95}
+.empty h3{font-family:var(--f-display);font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:0}
+.empty p{font-size:14px;line-height:2.05}
+.empty .hint{font-size:11.5px}
+.m-meta{font-size:12px}
+.field label{font-size:12.5px;letter-spacing:0;font-weight:500}
+.field input,.field select,.field textarea{font-size:15px;line-height:1.9}
+.field .err{font-size:12px}
+.btn-note,.form-status{font-size:12.5px;line-height:1.9}
+.facts dt{font-size:11.5px;letter-spacing:0}
+.facts span{font-family:var(--f-display);font-size:17px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.serif-i{font-style:normal;color:var(--gold)}
+
+/* mirrored details */
+.about-media::after{inset:16px 16px -16px -16px}
+.modal-close{right:auto;inset-inline-end:14px}
+.svc::after,.nav a::after{transform-origin:right}
+.hero-foot .scroll i{background:linear-gradient(to left,var(--gold),transparent)}
+@media(prefers-reduced-motion:no-preference){
+  .marquee-track{animation-direction:reverse}
+}

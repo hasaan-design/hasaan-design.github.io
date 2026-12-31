@@ -6,75 +6,75 @@
     "whatsapp": "",
     "formEnabled": false,
     "formKey": "",
-    "waMessage": "Hello HASSAN STUDIO, I would like to start a project."
+    "waMessage": "مرحبًا HASSAN STUDIO، أريد بدء مشروع."
   },
   "categories": [
     {
       "id": "logo",
-      "title": "Logo Design"
+      "title": "تصميم الشعارات"
     },
     {
       "id": "identity",
-      "title": "Brand Identity"
+      "title": "الهوية البصرية"
     },
     {
       "id": "social",
-      "title": "Social Media Design"
+      "title": "تصميم السوشيال ميديا"
     },
     {
       "id": "advertising",
-      "title": "Advertising Design"
+      "title": "التصميم الإعلاني"
     },
     {
       "id": "packaging",
-      "title": "Packaging Design"
+      "title": "تصميم التغليف"
     },
     {
       "id": "business",
-      "title": "Business Design"
+      "title": "التصميم التجاري"
     }
   ],
   "projects": [],
   "services": [
     {
       "id": "s-logo",
-      "title": "Logo Design",
-      "desc": "One idea, drawn cleanly. A mark tested from a business card to a building sign, in one colour and in full.",
+      "title": "تصميم الشعارات",
+      "desc": "فكرة واحدة، مرسومة بدقة. شعار يُختبر من كارت العمل حتى اللافتة الكبيرة، بلون واحد وبالكامل.",
       "price": "",
       "note": ""
     },
     {
       "id": "s-identity",
-      "title": "Brand Identity",
-      "desc": "A complete system: mark, colour, typography, layout and the rules that keep them consistent everywhere.",
+      "title": "الهوية البصرية",
+      "desc": "نظام كامل: الشعار، الألوان، الخطوط، والتوزيع، مع القواعد التي تحفظ اتساقه في كل مكان.",
       "price": "",
       "note": ""
     },
     {
       "id": "s-social",
-      "title": "Social Media Design",
-      "desc": "Post systems that stay recognisable in a feed — grids, templates and typography built for the small screen.",
+      "title": "تصميم السوشيال ميديا",
+      "desc": "أنظمة منشورات تُعرف من شكلها وسط الأصداء — شبكات وقوالب وخطوط مبنية للشاشة الصغيرة.",
       "price": "",
       "note": ""
     },
     {
       "id": "s-advertising",
-      "title": "Advertising Design",
-      "desc": "Campaign visuals and banners sized for each platform, with one clear message and a reason to act.",
+      "title": "التصميم الإعلاني",
+      "desc": "تصاميم حملات وبنرات بمقاسات كل منصة، برسالة واحدة واضحة وسبب للتفاعل.",
       "price": "",
       "note": ""
     },
     {
       "id": "s-packaging",
-      "title": "Packaging Design",
-      "desc": "Structure, label and print-ready artwork that carries the product on the shelf and survives production.",
+      "title": "تصميم التغليف",
+      "desc": "العلبة والملصق والملفات الجاهزة للطباعة، بشكل يحمل المنتج على الرف ويصمد في الإنتاج.",
       "price": "",
       "note": ""
     },
     {
       "id": "s-business",
-      "title": "Business Design",
-      "desc": "Cards, stationery and the printed details that make a first meeting feel considered.",
+      "title": "التصميم التجاري",
+      "desc": "كروت العمل والأوراق والمطبوعات الصغيرة التي تجعل أول لقاء يبدو محسوبًا.",
       "price": "",
       "note": ""
     }
