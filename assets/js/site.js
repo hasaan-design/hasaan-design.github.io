@@ -574,7 +574,7 @@
         /* hCaptcha often issues a token a second or two after the widget appears.
            Wait for it rather than turning a real visitor away on a fast submit. */
         done("ok", "جارٍ التحقق…");
-        waitForToken(2500).then(function (t) {
+        waitForToken(6000).then(function (t) {
           if (!t) { done("err", "أكمل التحقق (أنا لست روبوتًا) ثم أرسل الطلب."); return; }
           sendRequest(v, t);
         });
