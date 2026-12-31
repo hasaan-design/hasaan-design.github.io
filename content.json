@@ -6,7 +6,7 @@
     "whatsapp": "201149150269",
     "formEnabled": true,
     "formKey": "e0540270-415a-48d0-8da7-1d0274673f91",
-    "waMessage": "مرحبًا HASSAN STUDIO، أريد بدء مشروع.",
+    "waMessage": "مرحبًا HASSAN STUDIO، أريد الاستفسار عن خدمات التصميم.",
     "banner": "assets/img/brand/hassan-studio-banner.jpg",
     "waProjectMessage": "مرحبًا HASSAN STUDIO، شاهدت مشروع «{title}» وأريد تصميمًا مشابهًا.",
     "waRequestTemplate": "HASSAN STUDIO — طلب مشروع جديد\n\nالاسم: {name}\nرقم واتساب: {phone}\nالخدمة: {service}\nتفاصيل المشروع: {details}",

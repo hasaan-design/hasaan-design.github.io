@@ -494,33 +494,44 @@
       var n = $("#capNote"); if (n) n.classList.remove("hidden");
     }, 5000);
 
-    function postBackup(v, isBot, token) {
-      if (!key) return;
+    /* Every submitted form is mailed to him through Web3Forms, whether or not the
+       WhatsApp handoff worked. Resolves true only when Web3Forms accepted it. */
+    function postRequest(v, isBot, token) {
+      if (!key) return Promise.resolve(false);
       var payload = {
         access_key: key,
-        subject: "طلب مشروع جديد — " + (v.name || "HASSAN STUDIO"),
-        from_name: "موقع HASSAN STUDIO",
-        name: v.name,
-        whatsapp: v.phone,
-        service: v.service,
-        details: v.details
+        subject: "طلب جديد من HASSAN STUDIO",
+        from_name: "موقع HASSAN STUDIO"
       };
+      if (v.name) payload.name = v.name;
+      if (v.phone) payload.whatsapp = v.phone;
+      if (v.service) payload.service = v.service;
+      if (v.details) payload.details = v.details;
       if (isBot) payload.botcheck = "true";
       var tok = token || captchaToken();
       if (tok) payload["h-captcha-response"] = tok;
       try {
-        fetch("https://api.web3forms.com/submit", {
+        return fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(payload)
         }).then(function (r) {
-          if (!r.ok) { try { console.warn("backup post", r.status); } catch (e) {} }
-        }).catch(function () { /* silent: the backup never speaks to the visitor */ });
-      } catch (e) { /* no fetch: the WhatsApp handoff is unaffected */ }
+          if (!r.ok) { try { console.warn("request post", r.status); } catch (e) {} }
+          return !!r.ok;
+        }).catch(function () { return false; });
+      } catch (e) { return Promise.resolve(false); }
     }
 
+    /* A request line with an empty value is dropped, so the WhatsApp message and
+       the email only carry what the visitor actually wrote. */
+    function trimLines(text) {
+      return String(text || "").split("\n").filter(function (l) { return !/:\s*$/.test(l); }).join("\n").replace(/\n{3,}/g, "\n\n");
+    }
+
+    var sending = false;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (sending) return;
       var name = $("#fName"), phone = $("#fPhone"), type = $("#fType"), details = $("#fDetails");
       var v = {
         name: name.value.replace(/\s+/g, " ").trim(),
@@ -533,18 +544,15 @@
          field. A script fills one of them, and the answer is silence - no handoff,
          no status line - while the post carries botcheck so Web3Forms drops it too. */
       var bot = $("#fBot"), trap = $("#fTrap");
-      if ((bot && bot.checked) || (trap && trap.value.trim())) { postBackup(v, true); return; }
+      if ((bot && bot.checked) || (trap && trap.value.trim())) { postRequest(v, true); return; }
 
       hideFallback();
-      var ok = true;
-      ok = mark(name, v.name.length < 2) && ok;
-      ok = mark(phone, digits(v.phone).length < 8) && ok;
-      ok = mark(type, !v.service) && ok;
-      ok = mark(details, v.details.length < 10) && ok;
-      if (!ok) {
-        done("err", "راجع الحقول المعلّمة بالأحمر قبل الإرسال.");
-        var f = $(".field.invalid input,.field.invalid select,.field.invalid textarea");
-        if (f) f.focus();
+      /* Every field is optional. Only a value the visitor typed is checked, and a
+         format problem never stops the send - it only flags the field. */
+      mark(phone, v.phone !== "" && digits(v.phone).length < 8);
+
+      if (!v.name && !v.phone && !v.service && !v.details) {
+        done("err", "اكتب سطرًا واحدًا على الأقل، أو تواصل معنا مباشرة على واتساب.");
         return;
       }
 
@@ -557,8 +565,7 @@
 
       var capTok = captchaToken();
       /* No widget, no token field, no API: the check never loaded at all
-         (ad-blocker, privacy setting, offline). Say so, and let the WhatsApp
-         handoff carry the request instead of a silent rejected email. */
+         (ad-blocker, privacy setting, offline). Say so instead of pretending. */
       if (!capTok && !document.querySelector('.h-captcha iframe') && !form.querySelector('[name="h-captcha-response"]') && !window.hcaptcha) {
         capBlocked = true;
         var cn = $("#capNote"); if (cn) cn.classList.remove("hidden");
@@ -569,7 +576,7 @@
       }
 
       var num = waNumber();
-      var url = num ? waLink(num, requestText(v)) : "";
+      var url = num ? waLink(num, trimLines(requestText(v))) : "";
       var opened = false;
       if (url) {
         var win = null;
@@ -578,17 +585,29 @@
         try { if (opened && win.opener) win.opener = null; } catch (err) {}
       }
 
-      if (opened) {
-        done("ok", "فُتح واتساب في نافذة جديدة. اضغط إرسال داخل المحادثة ليصلنا طلبك — لا يصل قبل ذلك.");
-      } else {
-        done("err", "لم نفتح واتساب تلقائيًا. اضغط الزر أدناه وأرسل الطلب من واتساب ليصلنا.");
-        showFallback(url);
-      }
-
+      /* One submission, one email: the flag and the disabled button stop a second
+         post from a double press, and the rate limit stops a second submit. */
+      sending = true;
+      var btn = $("#formSubmit");
+      if (btn) btn.setAttribute("aria-busy", "true");
       noteRequest();
-      /* WhatsApp is the way a request reaches him. The email copy is a backup for
-         the one case where the handoff itself failed, so nothing arrives twice. */
-      if (!opened && capTok) postBackup(v, false, capTok);
+      done("ok", "جارٍ إرسال الطلب…");
+
+      postRequest(v, false, capTok).then(function (sent) {
+        sending = false;
+        if (btn) btn.removeAttribute("aria-busy");
+        if (sent && opened) {
+          done("ok", "وصلنا طلبك. فتحنا واتساب كذلك — اضغط إرسال داخل المحادثة إن أردت متابعته هناك.");
+        } else if (sent) {
+          done("ok", "وصلنا طلبك. لو تحب تكمله على واتساب، اضغط الزر أدناه.");
+          showFallback(url);
+        } else if (opened) {
+          done("err", "فتحنا واتساب. اضغط إرسال داخل المحادثة ليصلنا طلبك — لا يصل قبل ذلك.");
+        } else {
+          done("err", "لم يصل الطلب. اضغط الزر أدناه وأرسل التفاصيل من واتساب.");
+          showFallback(url);
+        }
+      });
     });
   }
 
