@@ -292,3 +292,17 @@ p{margin:0}
   padding-block:15px
 }
 .btn[lang="ar"] span{letter-spacing:0}
+
+/* ---------- inert buttons ---------- */
+.btn[aria-disabled="true"],.btn[disabled]{
+  background:rgba(176,141,87,.18);
+  border-color:rgba(176,141,87,.38);
+  color:rgba(255,255,255,.55);
+  cursor:not-allowed;
+  opacity:1;
+  transform:none!important;
+  box-shadow:none;
+}
+.btn[aria-disabled="true"]::before,.btn[disabled]::before{display:none}
+.btn[aria-disabled="true"]:hover,.btn[disabled]:hover{color:rgba(255,255,255,.55);border-color:rgba(176,141,87,.38)}
+.btn-note{font-size:11px;line-height:1.7;color:var(--muted-2);margin-top:12px;letter-spacing:.02em}

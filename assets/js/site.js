@@ -116,6 +116,7 @@
       btn.target = "_blank";
       btn.rel = "noopener";
       btn.removeAttribute("aria-disabled");
+      var n = $("#waNote"); if (n) n.classList.add("hidden");
     } else {
       btn.removeAttribute("href");
       btn.setAttribute("aria-disabled", "true");
@@ -283,9 +284,12 @@
         submit.setAttribute("disabled", "disabled");
         submit.setAttribute("aria-disabled", "true");
       }
+      var fn = $("#formNote"); if (fn) fn.classList.remove("hidden");
       form.addEventListener("submit", function (e) { e.preventDefault(); });
       return;
     }
+
+    var fnote = $("#formNote"); if (fnote) fnote.classList.add("hidden");
 
     function mark(input, bad) {
       var f = input.closest(".field");
