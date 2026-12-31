@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += " js";</script>
 <title>لوحة الإدارة | حسان علي</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -115,19 +116,31 @@
     <div data-panel="site" class="hidden">
       <div class="card">
         <h2>بيانات الموقع</h2>
-        <div class="row2">
-          <div class="field"><label for="sWhats">رقم واتساب (بصيغة دولية بدون +)</label><input id="sWhats" type="text" dir="ltr"></div>
-          <div class="field"><label for="sEmail">الإيميل</label><input id="sEmail" type="email" dir="ltr"></div>
+        <div class="field">
+          <label for="sWhats">رقم واتساب (بصيغة دولية بدون +، مثال 201234567890)</label>
+          <input id="sWhats" type="tel" dir="ltr" placeholder="201234567890">
+          <p class="small muted" style="margin:6px 0 0">ده الرقم الوحيد اللي بيظهر للزائر. لو الخانة فاضية، زر واتساب في الموقع بيفضل مش شغال.</p>
         </div>
-        <div class="row2">
-          <div class="field"><label for="sFb">رابط فيسبوك</label><input id="sFb" type="url" dir="ltr" placeholder="https://facebook.com/..."></div>
-          <div class="field"><label for="sIg">رابط إنستجرام</label><input id="sIg" type="url" dir="ltr" placeholder="https://instagram.com/..."></div>
+        <div class="field">
+          <label for="sWaMsg">نص الرسالة الجاهزة</label>
+          <input id="sWaMsg" type="text" dir="ltr">
         </div>
-        <div class="field"><label for="sHero">العنوان الرئيسي</label><input id="sHero" type="text"></div>
-        <div class="field"><label for="sSub">السطر التعريفي تحت العنوان</label><textarea id="sSub"></textarea></div>
-        <div class="field"><label for="sAbout">نبذة عنك</label><textarea id="sAbout"></textarea></div>
-        <div class="field"><label for="sWaMsg">نص رسالة الواتساب الافتراضية</label><input id="sWaMsg" type="text"></div>
-        <button class="btn btn-gold" id="saveSite" type="button">حفظ البيانات</button>
+        <div class="field">
+          <label for="sLogo">اللوجو (SVG أو PNG شفاف)</label>
+          <div class="filebox"><input id="sLogo" type="file" accept="image/svg+xml,image/png"></div>
+          <img class="thumb-prev hidden" id="sLogoPrev" alt="">
+          <p class="small muted" style="margin:6px 0 0">لو مفيش ملف، الهيدر بيعرض اسم HASSAN STUDIO كنص. أول ما ترفع اللوجو بيظهر مكانه على طول.</p>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;color:var(--white)">
+          <input type="checkbox" id="sForm" style="width:auto">
+          <span>تشغيل نموذج طلب المشروع في صفحة التواصل</span>
+        </label>
+        <div class="field" style="margin-top:14px">
+          <label for="sFormKey">مفتاح خدمة الفورم (Access Key)</label>
+          <input id="sFormKey" type="text" dir="ltr" placeholder="مفتاح من خدمة إرسال الفورم">
+          <p class="small muted" style="margin:6px 0 0">المفتاح ده بيربط الفورم بالإيميل اللي هيستقبل الطلبات. الإيميل نفسه مش بيظهر في الموقع.</p>
+        </div>
+        <div style="margin-top:16px"><button class="btn btn-gold" id="saveSite" type="button">حفظ البيانات</button></div>
       </div>
     </div>
 

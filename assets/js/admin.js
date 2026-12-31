@@ -127,6 +127,30 @@
     });
   }
 
+  function uploadBrandFile(file) {
+    var isSvg = /svg/i.test(file.type) || /\.svg$/i.test(file.name || "");
+    status("جارٍ رفع اللوجو…", "info");
+    var ready;
+    if (isSvg) {
+      ready = new Promise(function (resolve, reject) {
+        var fr = new FileReader();
+        fr.onload = function () { resolve({ base64: String(fr.result).split(",")[1] }); };
+        fr.onerror = function () { reject(new Error("الملف مش مقروء")); };
+        fr.readAsDataURL(file);
+      });
+    } else {
+      ready = fileToResizedBase64(file, 900);
+    }
+    return ready.then(function (out) {
+      var ext = isSvg ? "svg" : "png";
+      var path = "assets/img/brand/logo." + ext;
+      return api("/repos/" + OWNER + "/" + REPO + "/contents/" + path, {
+        method: "PUT",
+        body: JSON.stringify({ message: "تحديث اللوجو", content: out.base64, branch: BRANCH })
+      }).then(function () { return path + "?v=" + Date.now().toString(36); });
+    });
+  }
+
   /* ---------- projects ---------- */
   function catName(id) {
     var c = content.categories.filter(function (x) { return x.id === id; })[0];
@@ -294,13 +318,13 @@
   function fillSite() {
     var s = content.site || {};
     $("#sWhats").value = s.whatsapp || "";
-    $("#sEmail").value = s.email || "";
-    $("#sFb").value = s.facebook || "";
-    $("#sIg").value = s.instagram || "";
-    $("#sHero").value = s.heroHeadline || "";
-    $("#sSub").value = s.heroSub || "";
-    $("#sAbout").value = s.about || "";
     $("#sWaMsg").value = s.waMessage || "";
+    $("#sForm").checked = s.formEnabled === true;
+    $("#sFormKey").value = s.formKey || "";
+    var prev = $("#sLogoPrev");
+    if (s.logo) { prev.src = s.logo; prev.classList.remove("hidden"); }
+    else { prev.removeAttribute("src"); prev.classList.add("hidden"); }
+    $("#sLogo")._existing = s.logo || "";
   }
 
   /* ---------- tabs ---------- */
@@ -344,18 +368,31 @@
       renderServices();
     });
     $("#saveSite").addEventListener("click", function () {
-      content.site.whatsapp = $("#sWhats").value.replace(/\D/g, "");
-      content.site.email = $("#sEmail").value.trim();
-      content.site.facebook = $("#sFb").value.trim();
-      content.site.instagram = $("#sIg").value.trim();
-      content.site.heroHeadline = $("#sHero").value.trim();
-      content.site.heroSub = $("#sSub").value.trim();
-      content.site.about = $("#sAbout").value.trim();
-      content.site.waMessage = $("#sWaMsg").value.trim();
-      status("جارٍ الحفظ…", "info");
-      saveContent("تحديث بيانات الموقع")
-        .then(function () { status("تم حفظ البيانات.", "ok"); })
-        .catch(function (e) { status("مشكلة في الحفظ: " + e.message, "err"); });
+      var logoInput = $("#sLogo");
+      var file = logoInput.files && logoInput.files[0];
+      var apply = function (logoPath) {
+        content.site.whatsapp = $("#sWhats").value.replace(/\D/g, "");
+        content.site.waMessage = $("#sWaMsg").value.trim();
+        content.site.formEnabled = $("#sForm").checked;
+        content.site.formKey = $("#sFormKey").value.trim();
+        content.site.logo = logoPath || "";
+        status("جارٍ الحفظ…", "info");
+        saveContent("تحديث بيانات الموقع")
+          .then(function () { status("تم الحفظ. التحديث بيظهر على الموقع خلال دقيقة.", "ok"); })
+          .catch(function (e) { status("مشكلة في الحفظ: " + e.message, "err"); });
+      };
+      if (file) {
+        uploadBrandFile(file).then(apply).catch(function (e) { status("مشكلة في رفع اللوجو: " + e.message, "err"); });
+      } else {
+        apply(logoInput._existing || "");
+      }
+    });
+    $("#sLogo").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var prev = $("#sLogoPrev");
+      prev.src = URL.createObjectURL(f);
+      prev.classList.remove("hidden");
     });
     $("#logoutBtn").addEventListener("click", function () {
       localStorage.removeItem(KEY);

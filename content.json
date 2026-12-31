@@ -1,35 +1,28 @@
 {
-  "updated": "2026-12-31T15:05:00Z",
+  "updated": "2026-12-31T15:54:00Z",
   "site": {
-    "name": "حسان علي",
-    "nameEn": "HASAAN ALI",
-    "role": "مصمم جرافيك",
-    "whatsapp": "201149150269",
-    "email": "mzyka9846@gmail.com",
-    "facebook": "",
-    "instagram": "",
-    "heroHeadline": "نحول أفكارك إلى تصاميم تصنع الفرق.",
-    "heroSub": "أنا حسان علي، مصمم جرافيك. أعمل على اللوجوهات والهوية البصرية ومنشورات السوشيال ميديا، وأبدأ كل مشروع من فهم فكرتك قبل أول خط.",
-    "about": "مصمم جرافيك مصري، طالب في كلية الشريعة والقانون بجامعة الأزهر. أشتغل على الشعارات والهوية البصرية والمنشورات، وأهتم إن التصميم يكون واضح وسهل القراءة، ويخدم هدف صاحب المشروع قبل ذوقي الشخصي.",
-    "waMessage": "مرحبًا حسان، شاهدت موقعك وأريد طلب تصميم."
+    "name": "HASSAN STUDIO",
+    "logo": "",
+    "whatsapp": "",
+    "formEnabled": false,
+    "formKey": "",
+    "waMessage": "Hello HASSAN STUDIO, I would like to start a project."
   },
   "categories": [
-    { "id": "logos", "title": "تصميم اللوجوهات", "desc": "شعار بسيط وواضح يفضل شغال بنفس القوة على اللافتة والكارت وشاشة الموبايل." },
-    { "id": "branding", "title": "الهوية البصرية للشركات", "desc": "من الشعار لاستخداماته: الألوان، الخطوط، والقواعد اللي تخلي الشكل متسق في كل مكان." },
-    { "id": "ads", "title": "الإعلانات والبنرات", "desc": "بنرات وإعلانات بمقاسات المنصات، برسالة واحدة واضحة تلفت النظر بسرعة." },
-    { "id": "social", "title": "منشورات السوشيال ميديا", "desc": "منشورات متناسقة الشكل، سهلة القراءة على الموبايل، وتحافظ على شخصية الحساب." },
-    { "id": "food", "title": "المطاعم والكافيهات", "desc": "منيو، لافتات، وتغليف — الشكل اللي يخلي المكان يتعرف عليه من بعيد." },
-    { "id": "packaging", "title": "المنتجات والعبوات", "desc": "تغليف وملصقات ومطبوعات تشرح المنتج وتخليه يبان على الرف." },
-    { "id": "cards", "title": "الكروت الشخصية", "desc": "كروت وأوراق رسمية ومطبوعات صغيرة بتفاصيل نظيفة وطباعة محسوبة." }
+    { "id": "logo", "title": "Logo Design" },
+    { "id": "identity", "title": "Brand Identity" },
+    { "id": "social", "title": "Social Media Design" },
+    { "id": "advertising", "title": "Advertising Design" },
+    { "id": "packaging", "title": "Packaging Design" },
+    { "id": "business", "title": "Business Design" }
   ],
   "projects": [],
   "services": [
-    { "id": "s-logo", "title": "تصميم لوجو", "desc": "شعار من الصفر مع اتجاهات مختلفة تختار منها، وملفات جاهزة للطباعة والاستخدام الرقمي.", "price": "" },
-    { "id": "s-brand", "title": "هوية بصرية كاملة", "desc": "لوجو + ألوان + خطوط + استخدامات على الأوراق والكروت والسوشيال، بشكل متسق من أول مرة.", "price": "" },
-    { "id": "s-ads", "title": "إعلانات وبنرات", "desc": "بنرات وإعلانات بمقاسات فيسبوك وإنستجرام وجوجل، برسالة واضحة ودعوة للتفاعل.", "price": "" },
-    { "id": "s-social", "title": "منشورات سوشيال ميديا", "desc": "تصميم منشورات وباقات شهرية متناسقة مع شكل الحساب، جاهزة للنشر.", "price": "" },
-    { "id": "s-food", "title": "هوية مطاعم وكافيهات", "desc": "منيو، لافتة، تغليف، ومنشورات — شكل واحد يمشي على كل حاجة في المكان.", "price": "" },
-    { "id": "s-pack", "title": "منتجات وعبوات", "desc": "تصميم تغليف وملصقات ومطبوعات للمنتج، بالمقاسات وملفات الإنتاج.", "price": "" },
-    { "id": "s-cards", "title": "كروت شخصية ومطبوعات", "desc": "كروت شخصية، أوراق مراسلات، وفولدرز بتفاصيل نظيفة وجاهزة للمطبعة.", "price": "" }
+    { "id": "s-logo", "title": "Logo Design", "desc": "One idea, drawn cleanly. A mark tested from a business card to a building sign, in one colour and in full.", "price": "", "note": "" },
+    { "id": "s-identity", "title": "Brand Identity", "desc": "A complete system: mark, colour, typography, layout and the rules that keep them consistent everywhere.", "price": "", "note": "" },
+    { "id": "s-social", "title": "Social Media Design", "desc": "Post systems that stay recognisable in a feed — grids, templates and typography built for the small screen.", "price": "", "note": "" },
+    { "id": "s-advertising", "title": "Advertising Design", "desc": "Campaign visuals and banners sized for each platform, with one clear message and a reason to act.", "price": "", "note": "" },
+    { "id": "s-packaging", "title": "Packaging Design", "desc": "Structure, label and print-ready artwork that carries the product on the shelf and survives production.", "price": "", "note": "" },
+    { "id": "s-business", "title": "Business Design", "desc": "Cards, stationery and the printed details that make a first meeting feel considered.", "price": "", "note": "" }
   ]
 }

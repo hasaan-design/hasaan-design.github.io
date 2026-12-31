@@ -1,3 +1,5 @@
-# مؤقت: الموقع لسه مسودة لحد ما الهوية تتوافق عليها
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://hasaan-design.github.io/sitemap.xml

@@ -1,31 +1,24 @@
 /* ============================================================
-   BRAND TOKENS — PLACEHOLDER (identity not yet approved)
-   ------------------------------------------------------------
-   كل هوية الموقع في البلوك ده بس. لما الهوية تتوافق عليها،
-   غيّر القيم تحت (الألوان + الخطوط + اللوجو) ومش محتاج تلمس أي
-   ملف تاني. القيم الحالية رمادية محايدة مؤقتة.
+   HASSAN STUDIO — brand tokens
+   Approved palette: #0B0B0B · #B08D57 · #FFFFFF
+   Approved type: Cormorant Garamond (display) + Montserrat (text)
+   The logo itself is NOT approved yet: site.logo stays empty and the
+   header renders the wordmark as text until a file is supplied.
    ============================================================ */
 :root{
-  /* لوحة محايدة مؤقتة */
-  --ink:#0b0b0b;
-  --ink-2:#101010;
-  --ink-3:#161616;
-  --paper:#f4f4f4;
-  --paper-2:#e6e6e6;
-  --muted:#a1a1a1;
-  --muted-2:#787878;
-  --accent:#8c8c8c;        /* اللون المميز — placeholder */
-  --accent-2:#a6a6a6;
-  --accent-3:#5f5f5f;
-  --accent-rgb:140,140,140;
-  --line:rgba(140,140,140,.30);
-  --line-soft:rgba(244,244,244,.12);
-
-  /* الخطوط — placeholder */
-  --f-body:"Tajawal","Segoe UI",system-ui,sans-serif;
-  --f-head:var(--f-body);
-  --f-latin:var(--f-body);
-
-  /* اللوجو — placeholder */
-  --logo-text:"LOGO";
+  --bg:#0B0B0B;
+  --bg-2:#0E0E0D;
+  --panel:#121110;
+  --white:#FFFFFF;
+  --gold:#B08D57;
+  --gold-light:#C9A870;
+  --gold-deep:#8E7045;
+  --gold-rgb:176,141,87;
+  --ink-on-gold:#141110;
+  --muted:rgba(255,255,255,.62);
+  --muted-2:rgba(255,255,255,.40);
+  --line:rgba(176,141,87,.30);
+  --line-soft:rgba(255,255,255,.10);
+  --f-display:"Cormorant Garamond",Georgia,serif;
+  --f-text:"Montserrat","Helvetica Neue",Arial,sans-serif;
 }
