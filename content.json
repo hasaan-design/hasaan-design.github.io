@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T18:45:00Z",
+  "updated": "2026-12-31T18:58:00Z",
   "site": {
     "name": "HASSAN STUDIO",
     "logo": "assets/img/brand/logo-horizontal.svg",
@@ -14,8 +14,12 @@
   },
   "categories": [
     {
-      "id": "branding",
-      "title": "تصميم الشعارات والهويات البصرية"
+      "id": "logos",
+      "title": "تصميم الشعارات"
+    },
+    {
+      "id": "identity",
+      "title": "الهوية البصرية"
     },
     {
       "id": "social",
@@ -23,15 +27,15 @@
     },
     {
       "id": "ads",
-      "title": "تصميم الإعلانات والبنرات"
+      "title": "الإعلانات والبنرات"
     },
     {
-      "id": "print",
-      "title": "تصميم المطبوعات"
+      "id": "packaging",
+      "title": "تصميم التغليف والمنتجات"
     },
     {
-      "id": "product",
-      "title": "تصميمات المنتجات والتغليف"
+      "id": "business",
+      "title": "التصميم التجاري"
     }
   ],
   "projects": [],

@@ -196,7 +196,7 @@
        {
          "id": "p-01",                                  optional, used for ordering only
          "title": "اسم المشروع",
-         "category": "branding",                        one of categories[].id
+         "category": "logos",                           one of categories[].id
          "cover": "assets/img/work/cover.jpg",           main image
          "summary": "وصف قصير",                          shown on the card
          "description": "وصف أطول",                      shown in the modal, falls back to summary
