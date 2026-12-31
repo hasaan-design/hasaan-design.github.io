@@ -103,9 +103,16 @@
       <a href="#services">خدماتنا</a>
       <a href="#portfolio">أعمالنا</a>
       <a href="#contact">تواصل معنا</a>
-      <div class="nav-mobile-cta"><a class="btn btn--sm" href="#contact">ابدأ مشروعك</a></div>
+      <div class="nav-mobile-cta">
+        <a class="btn btn--sm" href="#contact">ابدأ مشروعك</a>
+        <a class="btn btn--sm" data-wa href="#" aria-disabled="true" rel="noopener" lang="ar" style="margin-top:12px"><span>تواصل عبر واتساب</span></a>
+      </div>
     </nav>
-    <div class="head-cta"><a class="btn btn--sm" href="#contact">ابدأ مشروعك</a></div>
+    <div class="head-cta">
+      <a class="btn btn--sm" href="#contact">ابدأ مشروعك</a>
+      <a class="btn btn--sm" id="waHeader" data-wa href="#" aria-disabled="true" rel="noopener" lang="ar"><span>واتساب</span></a>
+    </div>
+    <a class="head-wa" id="waHeaderMobile" data-wa href="#" aria-disabled="true" rel="noopener" lang="ar">واتساب</a>
     <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -201,7 +208,7 @@
         <h2 class="h2">لنبنِ شيئًا <span class="serif-i">يستحق النظر</span>.</h2>
         <p class="lead" style="margin-top:24px">أخبرنا بما تبنيه. أرسل الفكرة والمدة وأي اتجاه لديك بالفعل — ونرد عليك بالخطوة التالية.</p>
         <div style="margin-top:38px">
-          <a class="btn btn--solid wa-btn" id="waButton" href="#" aria-disabled="true" rel="noopener" lang="ar">
+          <a class="btn btn--solid wa-btn" id="waButton" data-wa href="#" aria-disabled="true" rel="noopener" lang="ar">
             <span>تواصل معنا عبر واتساب</span>
           </a>
           <p class="btn-note" id="waNote">رابط التواصل غير مفعّل بعد.</p>
@@ -240,6 +247,7 @@
           <button class="btn btn--solid" id="formSubmit" type="submit">أرسل الطلب</button>
           <p class="btn-note" id="formNote">الإرسال غير مفعّل بعد.</p>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <a class="btn btn--solid wa-fallback hidden" id="waFallback" href="#" target="_blank" rel="noopener" lang="ar"><span>افتح واتساب وأرسل الطلب</span></a>
         </form>
       </div>
     </div>
@@ -253,6 +261,7 @@
         <img class="foot-logo" id="brandLogoFoot" src="assets/img/brand/logo-horizontal.svg" alt="HASSAN STUDIO" width="242" height="48" loading="lazy" decoding="async">
         <span class="brand-word hidden" id="brandWordFoot">HASSAN <span>STUDIO</span></span>
         <p>تصميم إبداعي يبني علامات تجارية قوية.</p>
+        <a class="btn btn--sm foot-wa" id="waFooter" data-wa href="#" aria-disabled="true" rel="noopener" lang="ar"><span>تواصل عبر واتساب</span></a>
       </div>
       <nav class="foot-nav" aria-label="روابط التذييل">
         <a href="#home">الرئيسية</a>

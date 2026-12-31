@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T18:35:00Z",
+  "updated": "2026-12-31T18:45:00Z",
   "site": {
     "name": "HASSAN STUDIO",
     "logo": "assets/img/brand/logo-horizontal.svg",
@@ -8,7 +8,9 @@
     "formKey": "e0540270-415a-48d0-8da7-1d0274673f91",
     "waMessage": "مرحبًا HASSAN STUDIO، أريد بدء مشروع.",
     "banner": "assets/img/brand/hassan-studio-banner.jpg",
-    "waProjectMessage": "مرحبًا HASSAN STUDIO، شاهدت مشروع «{title}» وأريد تصميمًا مشابهًا."
+    "waProjectMessage": "مرحبًا HASSAN STUDIO، شاهدت مشروع «{title}» وأريد تصميمًا مشابهًا.",
+    "waRequestTemplate": "HASSAN STUDIO — طلب مشروع جديد\n\nالاسم: {name}\nرقم واتساب: {phone}\nالخدمة: {service}\nتفاصيل المشروع: {details}",
+    "waDetailsCap": 200
   },
   "categories": [
     {

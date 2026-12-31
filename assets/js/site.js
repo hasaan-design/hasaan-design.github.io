@@ -3,7 +3,11 @@
   "use strict";
 
   var DEFAULTS = {
-    site: { name: "HASSAN STUDIO", logo: "", whatsapp: "", formEnabled: false, waMessage: "" },
+    site: {
+      name: "HASSAN STUDIO", logo: "", whatsapp: "", formEnabled: false, waMessage: "",
+      waRequestTemplate: "HASSAN STUDIO — طلب مشروع جديد\n\nالاسم: {name}\nرقم واتساب: {phone}\nالخدمة: {service}\nتفاصيل المشروع: {details}",
+      waDetailsCap: 200
+    },
     categories: [], projects: [], services: []
   };
 
@@ -132,21 +136,32 @@
     if (src) img.src = src;
   }
 
+  function waNumber() {
+    var n = digits(content.site.whatsapp);
+    return n.length >= 8 ? n : "";
+  }
+  function waLink(num, text) {
+    return "https://wa.me/" + num + (text ? "?text=" + encodeURIComponent(text) : "");
+  }
+
   function initWhatsApp() {
-    var btn = $("#waButton");
-    if (!btn) return;
-    var num = digits(content.site.whatsapp);
-    if (num.length >= 8) {
-      btn.href = "https://wa.me/" + num + (content.site.waMessage ? "?text=" + encodeURIComponent(content.site.waMessage) : "");
-      btn.target = "_blank";
-      btn.rel = "noopener";
-      btn.removeAttribute("aria-disabled");
-      var n = $("#waNote"); if (n) n.classList.add("hidden");
-    } else {
-      btn.removeAttribute("href");
-      btn.setAttribute("aria-disabled", "true");
-      btn.addEventListener("click", function (e) { e.preventDefault(); });
-    }
+    var num = waNumber();
+    var generic = String(content.site.waMessage || "").trim();
+    $$("[data-wa]").forEach(function (a) {
+      if (num) {
+        a.href = waLink(num, generic);
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.removeAttribute("aria-disabled");
+        a.addEventListener("click", function (e) { e.stopPropagation(); });
+      } else {
+        a.removeAttribute("href");
+        a.setAttribute("aria-disabled", "true");
+        a.addEventListener("click", function (e) { e.preventDefault(); });
+      }
+    });
+    var note = $("#waNote");
+    if (note) { if (num) note.classList.add("hidden"); else note.classList.remove("hidden"); }
   }
 
   /* ---------- services ---------- */
@@ -300,11 +315,41 @@
   }
 
   /* ---------- form ---------- */
+  /* The visitor's path is: validate -> open WhatsApp with the request already
+     written -> they press send there. What a static page can know is that the
+     handoff happened, never that the app opened or that they sent anything, so
+     the success line says the request is ready in WhatsApp. The Web3Forms post
+     behind it is a silent backup for the case where they close WhatsApp without
+     sending; it never changes what the visitor is told. */
+  var WA_URL_CAP = 1800;   /* encoded characters, so an older phone still opens the link */
+
+  function capDetails(text, cap) {
+    var t = String(text || "").replace(/\s+/g, " ").trim();
+    if (t.length <= cap) return t;
+    return t.slice(0, Math.max(1, cap - 1)).replace(/[\s،,.!?\-]+$/, "") + "…";
+  }
+
+  function requestText(v) {
+    var cap = parseInt(content.site.waDetailsCap, 10);
+    if (!(cap > 40)) cap = 200;
+    var tpl = String(content.site.waRequestTemplate || DEFAULTS.site.waRequestTemplate);
+    function build(d) {
+      return tpl.replace(/\{name\}/g, v.name).replace(/\{phone\}/g, v.phone)
+        .replace(/\{service\}/g, v.service).replace(/\{details\}/g, d);
+    }
+    var c = cap, text = build(capDetails(v.details, c));
+    while (encodeURIComponent(text).length > WA_URL_CAP && c > 40) {
+      c -= 20;
+      text = build(capDetails(v.details, c));
+    }
+    return text;
+  }
+
   function initForm() {
     var panel = $("#formPanel"), form = $("#requestForm"), submit = $("#formSubmit");
     if (!panel || !form) return;
     var key = String(content.site.formKey || "").trim();
-    var live = content.site.formEnabled === true && key.length > 10;
+    var live = content.site.formEnabled === true && !!waNumber();
 
     var select = $("#fType");
     select.innerHTML = "";
@@ -315,7 +360,6 @@
     });
 
     if (!live) {
-      // built and styled, but inert: nothing is sent and no destination exists in the page
       if (submit) {
         submit.setAttribute("disabled", "disabled");
         submit.setAttribute("aria-disabled", "true");
@@ -326,6 +370,7 @@
     }
 
     var fnote = $("#formNote"); if (fnote) fnote.classList.add("hidden");
+    var fb = $("#waFallback");
 
     function mark(input, bad) {
       var f = input.closest(".field");
@@ -338,6 +383,33 @@
       box.className = "form-status show " + kind;
       box.textContent = msg;
     }
+    function hideFallback() { if (fb) fb.classList.add("hidden"); }
+    function showFallback(url) {
+      if (!fb) return;
+      if (url) { fb.href = url; fb.target = "_blank"; fb.rel = "noopener"; }
+      else { fb.removeAttribute("href"); }
+      fb.classList.remove("hidden");
+    }
+
+    function postBackup(v) {
+      if (!key) return;
+      var payload = {
+        access_key: key,
+        subject: "طلب مشروع جديد — " + (v.name || "HASSAN STUDIO"),
+        from_name: "موقع HASSAN STUDIO",
+        name: v.name,
+        whatsapp: v.phone,
+        service: v.service,
+        details: v.details
+      };
+      try {
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch(function () { /* silent: the backup never speaks to the visitor */ });
+      } catch (e) { /* no fetch: the WhatsApp handoff is unaffected */ }
+    }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -347,42 +419,43 @@
       ok = mark(phone, digits(phone.value).length < 8) && ok;
       ok = mark(type, !type.value) && ok;
       ok = mark(details, details.value.trim().length < 10) && ok;
-      if (!ok) { var f = $(".field.invalid input,.field.invalid select,.field.invalid textarea"); if (f) f.focus(); return; }
 
-      var payload = {
-        access_key: key,
-        subject: "طلب مشروع جديد — " + (name.value.trim() || "HASSAN STUDIO"),
-        from_name: "موقع HASSAN STUDIO",
-        name: name.value.trim(),
-        whatsapp: phone.value.trim(),
+      hideFallback();
+      if (!ok) {
+        done("err", "راجع الحقول المعلّمة بالأحمر قبل الإرسال.");
+        var f = $(".field.invalid input,.field.invalid select,.field.invalid textarea");
+        if (f) f.focus();
+        return;
+      }
+
+      var bot = $("#fBot");
+      if (bot && bot.checked) return;   /* the trap was filled: nothing is sent */
+
+      var v = {
+        name: name.value.replace(/\s+/g, " ").trim(),
+        phone: phone.value.trim(),
         service: type.value,
         details: details.value.trim()
       };
-      var bot = $("#fBot");
-      if (bot) payload.botcheck = bot.checked ? "1" : "";
 
-      if (submit) { submit.setAttribute("disabled", "disabled"); submit.setAttribute("aria-disabled", "true"); }
-      done("info", "جارٍ الإرسال…");
+      var num = waNumber();
+      var url = num ? waLink(num, requestText(v)) : "";
+      var opened = false;
+      if (url) {
+        var win = null;
+        try { win = window.open(url, "_blank"); } catch (err) { win = null; }
+        opened = !!(win && !win.closed);
+        try { if (opened && win.opener) win.opener = null; } catch (err) {}
+      }
 
-      fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
-      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
-        .then(function (res) {
-          if (res.ok && res.body && res.body.success) {
-            form.reset();
-            done("ok", "تم إرسال الطلب. سنرد عليك على واتساب.");
-          } else {
-            done("err", "لم يصل الطلب. حاول مرة أخرى بعد قليل.");
-          }
-        })
-        .catch(function () {
-          done("err", "لم يصل الطلب. تحقق من الاتصال وحاول مرة أخرى.");
-        })
-        .then(function () {
-          if (submit) { submit.removeAttribute("disabled"); submit.removeAttribute("aria-disabled"); }
-        });
+      if (opened) {
+        done("ok", "تم تجهيز طلبك في واتساب — اضغط إرسال داخل المحادثة ليصلنا.");
+      } else {
+        done("err", "لم نفتح واتساب تلقائيًا. اضغط الزر أدناه لإرسال الطلب من واتساب.");
+        showFallback(url);
+      }
+
+      postBackup(v);
     });
   }
 
