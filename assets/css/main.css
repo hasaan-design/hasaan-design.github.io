@@ -358,9 +358,10 @@ h1,h2,h3,h4,.display,.h2,.h3{font-family:var(--f-display);letter-spacing:0;text-
 .modal-close{right:auto;inset-inline-end:14px}
 .svc::after,.nav a::after{transform-origin:right}
 .hero-foot .scroll i{background:linear-gradient(to left,var(--gold),transparent)}
-@media(prefers-reduced-motion:no-preference){
-  .marquee-track{animation-direction:reverse}
-}
+/* the strip is a single LTR flow of Arabic words: each span keeps its own
+   bidi run, and the track can translate cleanly inside an RTL page */
+.marquee,.marquee-track{direction:ltr}
+.marquee-track{will-change:transform}
 
 /* ---------- mobile legibility + button order ---------- */
 .marquee-track span{color:rgba(255,255,255,.78)}
@@ -388,3 +389,11 @@ h1,h2,h3,h4,.display,.h2,.h3{font-family:var(--f-display);letter-spacing:0;text-
   border:0;box-shadow:none;filter:none
 }
 @media(max-width:700px){.brand-banner{padding:14px 0}.brand-banner img{width:100%;max-width:100%}}
+
+/* ---------- tighten the hero-to-banner transition ---------- */
+@media(max-width:1040px){.hero{padding-bottom:64px}}
+@media(max-width:700px){
+  .hero{padding-bottom:34px}
+  .marquee{padding:13px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .marquee-track span{font-size:15px}
+}
