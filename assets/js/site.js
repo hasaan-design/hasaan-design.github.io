@@ -457,7 +457,7 @@
       return !!(document.querySelector('.h-captcha iframe') || form.querySelector('[name="h-captcha-response"]') || window.hcaptcha);
     }
 
-    function postBackup(v, isBot) {
+    function postBackup(v, isBot, token) {
       if (!key) return;
       var payload = {
         access_key: key,
@@ -469,13 +469,15 @@
         details: v.details
       };
       if (isBot) payload.botcheck = "true";
-      var tok = captchaToken();
+      var tok = token || captchaToken();
       if (tok) payload["h-captcha-response"] = tok;
       try {
         fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(payload)
+        }).then(function (r) {
+          if (!r.ok) { try { console.warn("backup post", r.status); } catch (e) {} }
         }).catch(function () { /* silent: the backup never speaks to the visitor */ });
       } catch (e) { /* no fetch: the WhatsApp handoff is unaffected */ }
     }
@@ -516,7 +518,8 @@
       var soon = tooSoon();
       if (soon) { done("err", soon); return; }
 
-      if (!captchaToken() && captchaOn()) {
+      var capTok = captchaToken();
+      if (!capTok && captchaOn()) {
         done("err", "أكمل التحقق (أنا لست روبوتًا) ثم أرسل الطلب.");
         return;
       }
@@ -539,7 +542,7 @@
       }
 
       noteRequest();
-      postBackup(v);
+      postBackup(v, false, capTok);
     });
   }
 
