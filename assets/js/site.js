@@ -440,6 +440,23 @@
       fb.classList.remove("hidden");
     }
 
+    /* hCaptcha through Web3Forms' own script: the widget renders in the page and
+       writes the token into a hidden field. When the widget is on the page a token
+       is required before anything is sent; when it never loaded (blocked network,
+       older browser) the form still works, and Web3Forms enforces the captcha on
+       its own side once it is switched on for this form. */
+    function captchaToken() {
+      var f = form.querySelector('[name="h-captcha-response"]');
+      if (f && f.value) return f.value;
+      if (window.hcaptcha && typeof window.hcaptcha.getResponse === "function") {
+        try { return window.hcaptcha.getResponse() || ""; } catch (e) { return ""; }
+      }
+      return "";
+    }
+    function captchaOn() {
+      return !!(document.querySelector('.h-captcha iframe') || form.querySelector('[name="h-captcha-response"]') || window.hcaptcha);
+    }
+
     function postBackup(v, isBot) {
       if (!key) return;
       var payload = {
@@ -452,6 +469,8 @@
         details: v.details
       };
       if (isBot) payload.botcheck = "true";
+      var tok = captchaToken();
+      if (tok) payload["h-captcha-response"] = tok;
       try {
         fetch("https://api.web3forms.com/submit", {
           method: "POST",
@@ -496,6 +515,11 @@
       }
       var soon = tooSoon();
       if (soon) { done("err", soon); return; }
+
+      if (!captchaToken() && captchaOn()) {
+        done("err", "أكمل التحقق (أنا لست روبوتًا) ثم أرسل الطلب.");
+        return;
+      }
 
       var num = waNumber();
       var url = num ? waLink(num, requestText(v)) : "";
