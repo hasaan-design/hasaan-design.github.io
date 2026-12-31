@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T18:10:00Z",
+  "updated": "2026-12-31T18:35:00Z",
   "site": {
     "name": "HASSAN STUDIO",
     "logo": "assets/img/brand/logo-horizontal.svg",
@@ -7,32 +7,29 @@
     "formEnabled": true,
     "formKey": "e0540270-415a-48d0-8da7-1d0274673f91",
     "waMessage": "مرحبًا HASSAN STUDIO، أريد بدء مشروع.",
-    "banner": "assets/img/brand/hassan-studio-banner.jpg"
+    "banner": "assets/img/brand/hassan-studio-banner.jpg",
+    "waProjectMessage": "مرحبًا HASSAN STUDIO، شاهدت مشروع «{title}» وأريد تصميمًا مشابهًا."
   },
   "categories": [
     {
-      "id": "logo",
-      "title": "تصميم الشعارات"
-    },
-    {
-      "id": "identity",
-      "title": "الهوية البصرية"
+      "id": "branding",
+      "title": "تصميم الشعارات والهويات البصرية"
     },
     {
       "id": "social",
       "title": "تصميم السوشيال ميديا"
     },
     {
-      "id": "advertising",
-      "title": "التصميم الإعلاني"
+      "id": "ads",
+      "title": "تصميم الإعلانات والبنرات"
     },
     {
-      "id": "packaging",
-      "title": "تصميم التغليف"
+      "id": "print",
+      "title": "تصميم المطبوعات"
     },
     {
-      "id": "business",
-      "title": "التصميم التجاري"
+      "id": "product",
+      "title": "تصميمات المنتجات والتغليف"
     }
   ],
   "projects": [],

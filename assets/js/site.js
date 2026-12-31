@@ -177,6 +177,19 @@
   }
 
   /* ---------- portfolio ---------- */
+  /* A project record lives in content.json:
+       {
+         "id": "p-01",                                  optional, used for ordering only
+         "title": "اسم المشروع",
+         "category": "branding",                        one of categories[].id
+         "cover": "assets/img/work/cover.jpg",           main image
+         "summary": "وصف قصير",                          shown on the card
+         "description": "وصف أطول",                      shown in the modal, falls back to summary
+         "images": ["assets/img/work/02.jpg", "..."],    optional extra shots
+         "client": "…", "year": "…", "scope": "…"        optional meta line in the modal
+       }
+     Nothing here invents a project: with projects: [] the section shows its
+     empty state and no filter row at all. */
   function catTitle(id) {
     var c = content.categories.filter(function (x) { return x.id === id; })[0];
     return c ? c.title : "";
@@ -191,8 +204,19 @@
     return box;
   }
 
+  function shots(p) {
+    var out = [];
+    if (p.cover) out.push(p.cover);
+    (Array.isArray(p.images) ? p.images : []).forEach(function (s) {
+      if (s && out.indexOf(s) < 0) out.push(s);
+    });
+    return out;
+  }
+
   function card(p) {
-    var c = el("article", "card-work");
+    var hasPage = !!(p.id && /^[a-z0-9][a-z0-9-]*$/.test(String(p.id)));
+    var c = el(hasPage ? "a" : "div", "card-work");
+    if (hasPage) c.href = "work/" + p.id + "/";
     var thumb = el("div", "thumb");
     if (p.cover) {
       var img = el("img");
@@ -209,90 +233,65 @@
     var body = el("div", "body");
     body.appendChild(el("span", "cat", catTitle(p.category) || "مشروع"));
     body.appendChild(el("h3", null, p.title || ""));
-    if (p.summary) body.appendChild(el("p", null, p.summary));
+    var short = p.summary || p.description || "";
+    if (short) body.appendChild(el("p", null, short));
     c.appendChild(thumb);
     c.appendChild(body);
-    c.tabIndex = 0;
-    c.setAttribute("role", "button");
-    c.addEventListener("click", function () { openProject(p); });
-    c.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(p); }
-    });
     return c;
-  }
-
-  var lastFocus = null;
-
-  function openProject(p) {
-    var m = $("#projectModal");
-    if (!m) return;
-    lastFocus = document.activeElement;
-    var img = $("#mImg");
-    if (p.cover) { img.src = p.cover; img.alt = p.title || ""; img.style.display = ""; }
-    else { img.removeAttribute("src"); img.style.display = "none"; }
-    $("#mCat").textContent = catTitle(p.category);
-    $("#mTitle").textContent = p.title || "";
-    var meta = [];
-    if (p.client) meta.push(p.client);
-    if (p.year) meta.push(p.year);
-    if (p.scope) meta.push(p.scope);
-    $("#mMeta").textContent = meta.join("  ·  ");
-    $("#mDesc").textContent = p.description || p.summary || "";
-    m.setAttribute("open", "open");
-    document.body.style.overflow = "hidden";
-    var c = $(".modal-close", m); if (c) c.focus();
-  }
-  function closeProject() {
-    var m = $("#projectModal");
-    if (!m) return;
-    m.removeAttribute("open");
-    document.body.style.overflow = "";
-    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
-    lastFocus = null;
   }
 
   function renderPortfolio() {
     var host = $("#portfolioBody"), filters = $("#filters");
     if (!host) return;
     var current = "all";
+    var projects = (content.projects || []).filter(function (p) { return p && (p.title || p.cover); });
+
+    function countIn(id) {
+      return projects.filter(function (p) { return p.category === id; }).length;
+    }
 
     if (filters) {
       filters.innerHTML = "";
-      var add = function (id, label) {
-        var b = el("button", "chip", label);
-        b.type = "button";
-        b.setAttribute("aria-pressed", String(id === current));
-        b.addEventListener("click", function () {
-          current = id;
-          $$(".chip", filters).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-          b.setAttribute("aria-pressed", "true");
-          draw();
-        });
-        filters.appendChild(b);
-      };
-      add("all", "كل الأعمال");
-      content.categories.forEach(function (c) { add(c.id, c.title); });
+      filters.hidden = projects.length === 0;   /* nothing to filter before the first project */
+      if (projects.length) {
+        var add = function (id, label, empty) {
+          var b = el("button", "chip", label);
+          b.type = "button";
+          b.setAttribute("aria-pressed", String(id === current));
+          if (empty) b.setAttribute("data-empty", "true");
+          b.addEventListener("click", function () {
+            current = id;
+            $$(".chip", filters).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+            b.setAttribute("aria-pressed", "true");
+            draw();
+          });
+          filters.appendChild(b);
+        };
+        add("all", "جميع الأعمال", false);
+        content.categories.forEach(function (c) { add(c.id, c.title, countIn(c.id) === 0); });
+      }
     }
 
     function draw() {
       host.innerHTML = "";
-      var items = content.projects.filter(function (p) { return current === "all" || p.category === current; });
+      var items = projects.filter(function (p) { return current === "all" || p.category === current; });
       if (items.length) {
         var g = el("div", "work-grid");
         items.forEach(function (p) { g.appendChild(card(p)); });
         host.appendChild(g);
         return;
       }
-      if (!content.projects.length) {
+      if (!projects.length) {
         host.appendChild(emptyState(
           "المعرض قيد التجهيز.",
           "تُنشر هنا مشاريع مختارة بصورها وتفاصيلها، مصنّفة حسب التخصص.",
           "للاستفسار عن أعمال حديثة، تواصل معنا عبر واتساب"
         ));
       } else {
+        var name = catTitle(current);
         host.appendChild(emptyState(
-          "لا يوجد عمل منشور في هذا التخصص.",
-          "لم ننشر أعمالًا في هذا التخصص حتى الآن.",
+          "لا يوجد عمل منشور هنا بعد.",
+          name ? "لم ننشر أعمالًا في «" + name + "» حتى الآن." : "لم ننشر أعمالًا في هذا التخصص حتى الآن.",
           "اختر تصفية أخرى لترى بقية الأعمال"
         ));
       }
@@ -398,23 +397,6 @@
       renderServices();
       renderPortfolio();
       initForm();
-      var m = $("#projectModal");
-      if (m) {
-        $$("[data-close]", m).forEach(function (b) { b.addEventListener("click", closeProject); });
-        m.addEventListener("keydown", function (e) {
-          if (e.key !== "Tab") return;
-          var f = $$("button,[href],input,select,textarea,[tabindex]", m).filter(function (n) {
-            return n.tabIndex > -1 && (n.offsetWidth || n.offsetHeight);
-          });
-          if (!f.length) return;
-          var first = f[0], last = f[f.length - 1];
-          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        });
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && m.hasAttribute("open")) closeProject();
-        });
-      }
     });
   }
 
