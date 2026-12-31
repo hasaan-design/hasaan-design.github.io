@@ -36,16 +36,33 @@
 
     var burger = $("#burger"), nav = $("#nav");
     if (burger && nav) {
-      burger.addEventListener("click", function () {
-        var open = nav.classList.toggle("open");
+      var lockedY = 0;
+      var setMenu = function (open) {
+        nav.classList.toggle("open", open);
         burger.setAttribute("aria-expanded", open ? "true" : "false");
         burger.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
-      });
+        /* The page must not scroll behind the open panel: hold the body still while
+           the menu is open, then put the visitor back exactly where they were. */
+        var doc = document.documentElement;
+        if (open) {
+          lockedY = window.scrollY || window.pageYOffset || 0;
+          doc.classList.add("nav-lock");
+          document.body.style.top = (-lockedY) + "px";
+        } else if (doc.classList.contains("nav-lock")) {
+          doc.classList.remove("nav-lock");
+          document.body.style.top = "";
+          window.scrollTo(0, lockedY);
+        }
+      };
+      burger.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
       $$("a", nav).forEach(function (a) {
-        a.addEventListener("click", function () {
-          nav.classList.remove("open");
-          burger.setAttribute("aria-expanded", "false");
-        });
+        a.addEventListener("click", function () { setMenu(false); });
+      });
+      document.addEventListener("keydown", function (e) {
+        if ((e.key === "Escape" || e.key === "Esc") && nav.classList.contains("open")) setMenu(false);
+      });
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 1040 && nav.classList.contains("open")) setMenu(false);
       });
     }
 
@@ -375,6 +392,13 @@
 
     var select = $("#fType");
     select.innerHTML = "";
+    /* Nothing is preselected: the visitor must choose, so a request is never filed
+       under a service they did not pick. */
+    var ph = el("option", null, "اختر الخدمة");
+    ph.value = "";
+    ph.disabled = true;
+    ph.selected = true;
+    select.appendChild(ph);
     content.services.forEach(function (s) {
       var o = el("option", null, s.title || "");
       o.value = s.title || "";
@@ -453,9 +477,19 @@
       }
       return "";
     }
+    var capBlocked = false;
     function captchaOn() {
+      if (capBlocked) return false;
       return !!(document.querySelector('.h-captcha iframe') || form.querySelector('[name="h-captcha-response"]') || window.hcaptcha);
     }
+    /* If an ad-blocker or a privacy setting stops the hCaptcha script, the widget
+       never appears. Say so plainly instead of pretending the check happened, and
+       never fire a tokenless email copy that the server would reject anyway. */
+    window.setTimeout(function () {
+      if (window.hcaptcha || document.querySelector('.h-captcha iframe')) return;
+      capBlocked = true;
+      var n = $("#capNote"); if (n) n.classList.remove("hidden");
+    }, 5000);
 
     function postBackup(v, isBot, token) {
       if (!key) return;
@@ -535,14 +569,16 @@
       }
 
       if (opened) {
-        done("ok", "تم تجهيز طلبك في واتساب — اضغط إرسال داخل المحادثة ليصلنا.");
+        done("ok", "فُتح واتساب في نافذة جديدة. اضغط إرسال داخل المحادثة ليصلنا طلبك — لا يصل قبل ذلك.");
       } else {
-        done("err", "لم نفتح واتساب تلقائيًا. اضغط الزر أدناه لإرسال الطلب من واتساب.");
+        done("err", "لم نفتح واتساب تلقائيًا. اضغط الزر أدناه وأرسل الطلب من واتساب ليصلنا.");
         showFallback(url);
       }
 
       noteRequest();
-      postBackup(v, false, capTok);
+      /* WhatsApp is the way a request reaches him. The email copy is a backup for
+         the one case where the handoff itself failed, so nothing arrives twice. */
+      if (!opened && capTok) postBackup(v, false, capTok);
     });
   }
 

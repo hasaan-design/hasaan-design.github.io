@@ -27,6 +27,8 @@ p{margin:0}
 .wrap{width:min(1280px,calc(100% - 56px));margin-inline:auto}
 @media(max-width:700px){.wrap{width:calc(100% - 40px)}}
 .section{padding:clamp(72px,10vw,140px) 0;position:relative}
+/* the gallery heading sits at the page's own section rhythm, not a double gap */
+#portfolio{padding-top:0}
 .eyebrow{
   font-family:var(--f-text);font-size:10.5px;font-weight:500;letter-spacing:.34em;
   text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:26px
@@ -117,6 +119,9 @@ p{margin:0}
   .nav.open .nav-mobile-cta .btn{width:100%}
 }
 .nav-mobile-cta{display:none}
+/* the page behind an open menu must not move */
+html.nav-lock,html.nav-lock body{overflow:hidden;touch-action:none}
+html.nav-lock body{position:fixed;left:0;right:0;width:100%}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate;padding:120px 0 100px}
@@ -345,14 +350,14 @@ h1,h2,h3,h4,.display,.h2,.h3{font-family:var(--f-display);letter-spacing:0;text-
 .chip{font-size:13px}
 .foot-nav a{font-size:13.5px}
 .foot-bottom{font-size:12.5px}
-.hero-foot{font-size:11.5px}
+.hero-foot{font-size:12.5px}
 .marquee-track span{font-family:var(--f-display);font-size:18px;letter-spacing:0}
 .svc .idx{font-family:var(--f-text);font-size:13px;letter-spacing:0}
 .svc h3{font-family:var(--f-display);font-size:clamp(1.35rem,2.5vw,1.95rem);letter-spacing:0}
 .svc p{font-size:14.5px;line-height:2.05}
 .svc .price{font-family:var(--f-text);font-size:14px}
-.svc .price-note{font-size:11.5px}
-.card-work .cat{font-size:11.5px}
+.svc .price-note{font-size:12.5px}
+.card-work .cat{font-size:12.5px}
 .card-work h3{font-family:var(--f-display);font-size:21px;letter-spacing:0}
 .card-work p{font-size:13.5px;line-height:1.95}
 .empty h3{font-family:var(--f-display);font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:0}
@@ -363,7 +368,7 @@ h1,h2,h3,h4,.display,.h2,.h3{font-family:var(--f-display);letter-spacing:0;text-
 .field input,.field select,.field textarea{font-size:16px;line-height:1.8}
 .field .err{font-size:12px}
 .btn-note,.form-status{font-size:12.5px;line-height:1.9}
-.facts dt{font-size:11.5px;letter-spacing:0}
+.facts dt{font-size:12.5px;letter-spacing:0}
 .facts span{font-family:var(--f-display);font-size:17px}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .serif-i{font-style:normal;color:var(--gold)}

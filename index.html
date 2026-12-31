@@ -44,7 +44,7 @@
 <link rel="preload" href="assets/fonts/Tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/identity.css">
-<link rel="stylesheet" href="assets/css/main.css?v=20270101a">
+<link rel="stylesheet" href="assets/css/main.css?v=20270101b">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <script type="application/ld+json">
 {
@@ -232,7 +232,7 @@
           </div>
           <div class="field">
             <label for="fType">الخدمة</label>
-            <select id="fType" name="type" required></select>
+            <select id="fType" name="type" required aria-required="true"></select>
             <span class="err">اختر الخدمة.</span>
           </div>
           <div class="field">
@@ -247,6 +247,7 @@
             <input id="fTrap" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
           <div class="h-captcha" data-captcha="true" data-theme="dark" data-size="compact" data-lang="ar"></div>
+          <p class="btn-note hidden" id="capNote">تعذّر تحميل التحقق في متصفحك. اضغط «أرسل الطلب» وسيصلنا طلبك عبر واتساب.</p>
           <button class="btn btn--solid" id="formSubmit" type="submit">أرسل الطلب</button>
           <p class="btn-note" id="formNote">الإرسال غير مفعّل بعد.</p>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
@@ -280,7 +281,7 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20270101a" defer></script>
+<script src="assets/js/site.js?v=20270101b" defer></script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>
