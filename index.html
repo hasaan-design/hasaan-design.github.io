@@ -44,7 +44,7 @@
 <link rel="preload" href="assets/fonts/Tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/identity.css">
-<link rel="stylesheet" href="assets/css/main.css?v=20270102a">
+<link rel="stylesheet" href="assets/css/main.css?v=20270102b">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <script type="application/ld+json">
 {
@@ -215,45 +215,18 @@
         </div>
       </div>
 
-      <div class="contact-panel reveal" id="formPanel">
-        <p class="eyebrow" style="margin-bottom:10px">ملخص المشروع</p>
-        <p class="form-hint">كل الحقول اختيارية. اكتب ما تحب ونتواصل معك — أو تواصل مباشرة على واتساب.</p>
-        <form class="form" id="requestForm" novalidate>
-          <div class="form-row">
-            <div class="field">
-              <label for="fName">الاسم <span class="opt">(اختياري)</span></label>
-              <input id="fName" name="name" type="text" autocomplete="name">
-              <span class="err">اكتب اسمك من فضلك.</span>
-            </div>
-            <div class="field">
-              <label for="fPhone">رقم واتساب <span class="opt">(اختياري)</span></label>
-              <input id="fPhone" name="phone" type="tel" inputmode="tel">
-              <span class="err">اكتب رقمًا صحيحًا.</span>
-            </div>
-          </div>
-          <div class="field">
-            <label for="fType">الخدمة <span class="opt">(اختياري)</span></label>
-            <select id="fType" name="type"></select>
-            <span class="err">اختر الخدمة.</span>
-          </div>
-          <div class="field">
-            <label for="fDetails">تفاصيل المشروع <span class="opt">(اختياري)</span></label>
-            <textarea id="fDetails" name="details"></textarea>
-            <span class="err">اكتب ملخصًا قصيرًا للمشروع.</span>
-          </div>
-          <div class="field" aria-hidden="true" style="position:absolute;top:0;inset-inline-start:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none">
-            <label for="fBot">اترك هذا الحقل فارغًا</label>
-            <input id="fBot" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off">
-            <label for="fTrap">لا تكتب في هذا الحقل</label>
-            <input id="fTrap" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <div class="h-captcha" data-captcha="true" data-theme="dark" data-size="compact" data-lang="ar"></div>
-          <p class="btn-note hidden" id="capNote">تعذّر تحميل التحقق في متصفحك. اضغط «أرسل الطلب» وسيصلنا طلبك عبر واتساب.</p>
-          <button class="btn btn--solid" id="formSubmit" type="submit">أرسل الطلب</button>
-          <p class="btn-note" id="formNote">الإرسال غير مفعّل بعد.</p>
-          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-          <a class="btn btn--solid wa-fallback hidden" id="waFallback" href="#" target="_blank" rel="noopener" lang="ar"><span>افتح واتساب وأرسل الطلب</span></a>
-        </form>
+      <div class="contact-panel reveal" id="contactPanel">
+        <p class="eyebrow" style="margin-bottom:18px">تواصل مباشر</p>
+        <p class="panel-lead">كل التواصل عبر واتساب — لا نماذج ولا بريد. اكتب في رسالتك:</p>
+        <ul class="panel-list">
+          <li>الفكرة ونوع التصميم</li>
+          <li>المدة التي تحتاجها</li>
+          <li>أي مراجع أو صور لديك</li>
+        </ul>
+        <a class="btn btn--solid wa-btn" data-wa href="https://wa.me/201149150269?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20HASSAN%20STUDIO%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85." rel="noopener" lang="ar">
+          <span>افتح واتساب واكتب رسالتك</span>
+        </a>
+        <p class="btn-note">يفتح محادثة واتساب على رقم الاستوديو، وتضغط إرسال بنفسك.</p>
       </div>
     </div>
   </section>
@@ -282,7 +255,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20270102a" defer></script>
-<script src="https://web3forms.com/client/script.js" async defer></script>
+<script src="assets/js/site.js?v=20270102b" defer></script>
 </body>
 </html>
