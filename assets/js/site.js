@@ -273,6 +273,8 @@
     var c = el(hasPage ? "a" : "div", "card-work");
     if (hasPage) c.href = "work/" + p.id + "/";
     var thumb = el("div", "thumb");
+    /* the frame follows the artwork's own shape, so nothing is cropped to fit */
+    if (p.ratio) thumb.style.aspectRatio = String(p.ratio);
     if (p.cover) {
       var img = el("img");
       img.src = p.cover;
@@ -287,6 +289,7 @@
       thumb.className = "thumb thumb--empty";
       thumb.appendChild(el("span", null, String(p.title || "").trim().charAt(0) || "•"));
     }
+    if (p.type === "sample") thumb.appendChild(el("span", "sample-tag", "نموذج عرض تجريبي"));
     var body = el("div", "body");
     body.appendChild(el("span", "cat", catTitle(p.category) || "مشروع"));
     body.appendChild(el("h3", null, p.title || ""));
@@ -334,6 +337,8 @@
       var items = projects.filter(function (p) { return current === "all" || p.category === current; });
       if (items.length) {
         var g = el("div", "work-grid");
+        /* mixed portrait, square and wide artwork: columns keep every frame whole */
+        if (items.some(function (p) { return p.ratio; })) g.className = "work-grid work-grid--masonry";
         items.forEach(function (p) { g.appendChild(card(p)); });
         host.appendChild(g);
         return;

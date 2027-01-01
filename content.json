@@ -38,7 +38,88 @@
       "title": "التصميم التجاري"
     }
   ],
-  "projects": [],
+  "projects": [
+    {
+      "id": "noir-coffee",
+      "title": "NOIR COFFEE",
+      "category": "identity",
+      "cover": "assets/img/work/noir-coffee.jpg",
+      "type": "sample",
+      "ratio": 1.414,
+      "summary": "هوية بصرية لمقهى مختص: شعار ولوحة ألوان ونظام تغليف في لوحة واحدة.",
+      "description": "لوحة هوية بصرية كاملة: الشعار، لوحة الألوان، الخطوط، وتطبيقات على الأكواب والتغليف. نموذج عرض تجريبي من إعداد HASSAN STUDIO، وليس عملًا لعميل."
+    },
+    {
+      "id": "velor",
+      "title": "VELOR",
+      "category": "ads",
+      "cover": "assets/img/work/velor.jpg",
+      "type": "sample",
+      "ratio": 0.707,
+      "summary": "إعلان منتج لعطر: صورة المنتج مع عنوان بيعي مختصر.",
+      "description": "إعلان مطبوع لزجاجة عطر: صورة المنتج في المقدمة، عنوان قصير، وتفاصيل تُقرأ بسرعة. نموذج عرض تجريبي من إعداد HASSAN STUDIO، وليس عملًا لعميل."
+    },
+    {
+      "id": "bun-house",
+      "title": "BUN HOUSE",
+      "category": "ads",
+      "cover": "assets/img/work/bun-house.jpg",
+      "type": "sample",
+      "ratio": 0.707,
+      "summary": "بوستر مطعم بطبقات لونية وتايبوغرافيا كبيرة تُقرأ من بعيد.",
+      "description": "بوستر مطعم: صورة المنتج، عنوان كبير، ومعلومات الطلب. نموذج عرض تجريبي من إعداد HASSAN STUDIO، وليس عملًا لعميل."
+    },
+    {
+      "id": "casa-italia",
+      "title": "CASA ITALIA",
+      "category": "business",
+      "cover": "assets/img/work/casa-italia.jpg",
+      "type": "sample",
+      "ratio": 0.707,
+      "summary": "منيو مطعم إيطالي: تسلسل أطباق وأسعار بتفاصيل واضحة.",
+      "description": "منيو مطعم إيطالي: تقسيم الأطباق، الأسعار، والتسلسل البصري الذي يجعل القراءة سهلة. نموذج عرض تجريبي من إعداد HASSAN STUDIO، وليس عملًا لعميل."
+    },
+    {
+      "id": "pure-skin",
+      "title": "PURE SKIN",
+      "category": "packaging",
+      "cover": "assets/img/work/pure-skin.jpg",
+      "type": "sample",
+      "ratio": 0.707,
+      "summary": "تغليف منتج عناية بالبشرة: ملصق وعبوة وصورة المنتج.",
+      "description": "تغليف منتج عناية بالبشرة: الملصق، العبوة، وتطبيق الهوية على المنتج. نموذج عرض تجريبي من إعداد HASSAN STUDIO، وليس عملًا لعميل."
+    },
+    {
+      "id": "frosty",
+      "title": "FROSTY",
+      "category": "social",
+      "cover": "assets/img/work/frosty.jpg",
+      "type": "sample",
+      "ratio": 1,
+      "summary": "منشور سوشيال مربّع لمتجر مثلجات، بنصوص قصيرة ولون بارد.",
+      "description": "منشور سوشيال مربّع ١:١: صورة المنتج، عنوان قصير، وهوية لونية باردة. نموذج عرض تجريبي من إعداد HASSAN STUDIO، وليس عملًا لعميل."
+    },
+    {
+      "id": "creative-point",
+      "title": "CREATIVE POINT",
+      "category": "business",
+      "cover": "assets/img/work/creative-point.jpg",
+      "type": "sample",
+      "ratio": 1.414,
+      "summary": "بطاقة أعمال بوجهين: وجه بالشعار ووجه ببيانات التواصل.",
+      "description": "بطاقة أعمال بوجهين: وجه يحمل الشعار ووجه يحمل بيانات التواصل، مع توزيع مضبوط للهوامش. نموذج عرض تجريبي من إعداد HASSAN STUDIO، وليس عملًا لعميل."
+    },
+    {
+      "id": "tech-zone",
+      "title": "TECH ZONE",
+      "category": "ads",
+      "cover": "assets/img/work/tech-zone.jpg",
+      "type": "sample",
+      "ratio": 1.777,
+      "summary": "بانر إعلاني عريض لمتجر إلكترونيات.",
+      "description": "بانر إعلاني عريض ١٦:٩: صورة المنتج، عنوان، ومساحة للنداء. نموذج عرض تجريبي من إعداد HASSAN STUDIO، وليس عملًا لعميل."
+    }
+  ],
   "services": [
     {
       "id": "s-logo",
