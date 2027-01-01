@@ -122,7 +122,23 @@
         };
         return content;
       })
-      .catch(function () { return DEFAULTS; });
+      .catch(function () {
+        /* one flaky request should not leave the page with no services and an
+           empty gallery: try once more before falling back to the defaults */
+        return new Promise(function (res) { window.setTimeout(res, 700); })
+          .then(function () { return fetch("content.json?v=" + Date.now().toString(36), { cache: "no-store" }); })
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (j) {
+            content = {
+              site: Object.assign({}, DEFAULTS.site, j.site || {}),
+              categories: Array.isArray(j.categories) ? j.categories : [],
+              projects: Array.isArray(j.projects) ? j.projects : [],
+              services: Array.isArray(j.services) ? j.services : []
+            };
+            return content;
+          })
+          .catch(function () { return DEFAULTS; });
+      });
   }
 
   /* ---------- brand ---------- */
