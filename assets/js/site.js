@@ -194,8 +194,6 @@
         a.addEventListener("click", function (e) { e.preventDefault(); });
       }
     });
-    var note = $("#waNote");
-    if (note) { if (num) note.classList.add("hidden"); else note.classList.remove("hidden"); }
   }
 
   /* ---------- services ---------- */
